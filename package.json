@@ -1,0 +1,33 @@
+{
+  "name": "forma-ui",
+  "homepage": "https://dmidnight.github.io/forma-ui/",
+  "repository": "github:dmidnight/forma-ui",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "bun run registry && bun --hot scripts/dev.ts",
+    "build": "bun run typecheck && bun run registry && bun scripts/build.ts",
+    "registry": "bun scripts/registry.mjs",
+    "typecheck": "bun --bun tsc --noEmit",
+    "test": "bun test"
+  },
+  "dependencies": {
+    "@fontsource-variable/geist": "5.3.1",
+    "@fontsource/geist-mono": "5.3.1",
+    "@ui-sdk/core": "0.1.0-beta.25",
+    "@ui-sdk/react": "0.1.0-beta.25",
+    "lucide-react": "1.91.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@types/bun": "1.4.5",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@types/three": "0.187.0",
+    "typescript": "5.9.3"
+  },
+  "packageManager": "bun@1.4.5"
+}

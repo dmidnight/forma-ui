@@ -1,0 +1,34 @@
+# Forma UI
+
+> 78 editable React 19 components with Three.js hardware, dimensional DOM surfaces, Vercel UI SDK semantics and optional WebMCP tools.
+
+## Installation
+
+Install editable source from the [Forma UI gallery](https://dmidnight.github.io/forma-ui/) in a React 19 and TypeScript project configured for shadcn.
+
+```sh
+bunx --bun shadcn@latest add https://dmidnight.github.io/forma-ui/r/rotary-knob.json https://dmidnight.github.io/forma-ui/r/forma-agent.json
+```
+
+- [shadcn registry](https://dmidnight.github.io/forma-ui/r/registry.json) lists all 83 items. Each item is available at `https://dmidnight.github.io/forma-ui/r/{name}.json`.
+- [Rotary Knob](https://dmidnight.github.io/forma-ui/r/rotary-knob.json) includes its wrapper, scene, renderer, styles and pinned dependencies.
+- [Agent adapter](https://dmidnight.github.io/forma-ui/r/forma-agent.json) exports createKitAgent(container). Mount one bridge per page and call dispose on unmount.
+- [Showcase](https://dmidnight.github.io/forma-ui/r/forma-showcase.json) installs both the dashboard and website. Import Showcase from the installed forma/_showcase module with page="dashboard" or page="website".
+- [Assistant](https://dmidnight.github.io/forma-ui/r/assistant.json) is the chat surface with an async respond callback and a renderUI callback for typed reply data. The Studio demo uses local rules and requires no model key.
+- [Orbit](https://dmidnight.github.io/forma-ui/r/orbit.json) installs the standalone 3D carousel from Studio. Import Orbit from forma/orbit. It accepts items with unique labels and React content, optional icons, defaultValue or controlled value and onValueChange, height, depth, motion and fullScreen. In the catalog, set Focus Orbit album to Celestial or press Next Orbit album.
+- [Spatial kit](https://dmidnight.github.io/forma-ui/r/forma-space.json) installs the site’s own Three.js scene and layout system. Import Space, Orbit, Instruments and Wall from forma/_space-kit.
+- [Guide](https://dmidnight.github.io/forma-ui/#docs) contains React usage examples. Give interactive controls unique accessible labels. See each component's TypeScript source in the registry item for supported props.
+- [Operator CRM](https://dmidnight.github.io/forma-ui/#examples/operator) uses the [OperatorDesk block](https://dmidnight.github.io/forma-ui/r/forma-operator.json). Toggle Call availability, then read a fresh snapshot and press Answer. The caller, transcript and AI suggestions are scripted. Microphone and speaker tests use local devices and require a human.
+- [Bitcoin DCA](https://dmidnight.github.io/forma-ui/#examples/bitcoin) uses the [BitcoinDCA block](https://dmidnight.github.io/forma-ui/r/forma-bitcoin.json). Set Recurring buy, Buy interval and Initial deposit with setValue. The chart compares cash spent and the daily USD value of Bitcoin using historical Coinbase Exchange closes from 2023–2025. No orders are placed.
+
+## Browser tools
+
+- snapshot lists the current scoped controls. Use the ref or exact unique label returned by snapshot.
+- query accepts text, kind, within and from. Use within to get the choices for a control.
+- act accepts up to 32 steps. Use unique labels or the returned refs. Read snapshot again after switching views.
+- In [Assistant](https://dmidnight.github.io/forma-ui/#studio/assistant), press Tune my mix or set Ask Astra to “Set volume to 35%” and press Send message. Read a fresh snapshot after the response to find its controls. Only the latest reply exposes actions to WebMCP.
+- In [Studio](https://dmidnight.github.io/forma-ui/#studio), press Focus Mixer or Next panel to orbit. Press Customize to expose theme controls. Read a fresh snapshot, then try {"steps":[{"ref":"Preset","action":"setValue","args":["Deep space"]},{"ref":"Volume","action":"setValue","args":[42]}]}.
+- In [Component orbit](https://dmidnight.github.io/forma-ui/#components/orbit), try {"steps":[{"ref":"Focus component","action":"setValue","args":["Date Picker"]}]}. Read snapshot after the camera settles. Hidden panels are inert.
+- The Spatial view menu opens Dashboard, Website, All components and Component orbit.
+- [Components](https://dmidnight.github.io/forma-ui/#components) and [WebMCP](https://dmidnight.github.io/forma-ui/#webmcp) show the searchable gallery. Example {"steps":[{"ref":"Rotary Knob","action":"setValue","args":[42]}]}.
+- Inspect the returned state before retrying an action. Hidden and confirmation-required controls cannot be operated. Filtering changes the available set. Opening a preview temporarily hides the gallery from tools.

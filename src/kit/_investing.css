@@ -1,0 +1,443 @@
+.fm-dashboard.dca {
+  --coin: #ffa442;
+  --cash: #7de2fa;
+  --fm-accent: var(--coin);
+}
+.dca-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(312px, 29cqw, 446px);
+  column-gap: clamp(26px, 3.6cqw, 62px);
+  row-gap: clamp(20px, 3.2vh, 38px);
+}
+.dca-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 10px;
+}
+.dca-totals {
+  display: grid;
+  align-items: center;
+  grid-template-columns: auto auto 1fr auto;
+  gap: clamp(12px, 1.5cqw, 25px);
+}
+.dca-coin {
+  width: clamp(92px, 8.1cqw, 135px);
+  aspect-ratio: 1;
+  filter: drop-shadow(0 0 28px #ff910c35);
+}
+.dca-series {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #d1d4de;
+  font-size: 15px;
+  font-weight: 470;
+}
+.dca-series i {
+  height: 3px;
+  width: 18px;
+  border-radius: 5px;
+  background: currentColor;
+  color: var(--coin);
+  box-shadow: 0 0 9px currentColor;
+}
+.dca-cash {
+  margin-left: clamp(8px, 2.5cqw, 44px);
+}
+.dca-cash i {
+  color: var(--cash);
+}
+.dca-totals strong {
+  display: block;
+  line-height: 1.15;
+  letter-spacing: -0.048em;
+  font-weight: 535;
+  font-size: clamp(31px, 3.4cqw, 55px);
+  margin-top: 5px;
+}
+.dca-cash strong {
+  font-size: clamp(24px, 2.4cqw, 38px);
+  color: #e1e4ee;
+}
+.dca-result {
+  color: var(--dash-green);
+  text-align: right;
+}
+.dca-result[data-down='true'] {
+  color: var(--dash-red);
+}
+.dca-result span {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  justify-content: end;
+  font-weight: 530;
+  font-size: clamp(18px, 1.6cqw, 26px);
+}
+.dca-result b {
+  font-weight: 475;
+  font-size: 15px;
+}
+.dca-range,
+.dca-foot,
+.dca-range > span,
+.dca-foot > a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.dca-range,
+.dca-foot {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  color: var(--dash-mid);
+}
+.dca-range {
+  font-size: 13px;
+  margin-top: clamp(3px, 1.9vh, 20px);
+}
+.dca-plot {
+  position: relative;
+  flex: auto;
+  min-height: clamp(245px, 100vh - 550px, 490px);
+  touch-action: pan-y;
+  cursor: crosshair;
+  outline-offset: 4px;
+}
+.dca-plot > svg {
+  position: absolute;
+  inset: 0;
+}
+.dca-plot [data-series='bitcoin'] {
+  filter: drop-shadow(0 1px 5px #fd9d212c);
+}
+.dca-plot [data-series='cash'] {
+  filter: drop-shadow(0 1px 4px #6de7fc40);
+}
+.dca-plot:focus-visible {
+  outline: 2px solid var(--coin);
+}
+.dca-plot text {
+  font: 11px var(--digits);
+  fill: #acb0bf;
+}
+.dca-tooltip {
+  position: absolute;
+  top: 9%;
+  width: 181px;
+  pointer-events: none;
+  backdrop-filter: blur(18px);
+  background: #161820ed;
+  color: #f7f7fc;
+  padding: 12px;
+  border: 1px solid #ffffff32;
+  box-shadow:
+    inset 0 1px #ffffff21,
+    0 8px 20px #0007;
+  border-radius: 13px;
+  line-height: 1.9;
+}
+.dca-tooltip strong {
+  display: block;
+  font-size: 13px;
+  border-bottom: 1px solid #fff2;
+  padding-bottom: 5px;
+  margin-bottom: 6px;
+}
+.dca-tooltip span {
+  display: flex;
+  justify-content: space-between;
+  color: var(--dash-mid);
+  font-size: 12px;
+}
+.dca-tooltip b {
+  font-weight: 550;
+  color: var(--fm-text);
+}
+.dca-tooltip span:first-of-type b {
+  color: var(--coin);
+}
+.dca-tooltip span:nth-of-type(2) b {
+  color: var(--cash);
+}
+
+.dca-details {
+  min-width: 0;
+}
+.dca-position {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0;
+  gap: 12px;
+  padding: clamp(14px, 2.4vh, 28px) 0;
+  border-top: 1px solid var(--dash-rule);
+}
+.dca-position dt,
+.dca-dial span {
+  color: var(--dash-mid);
+  font-size: 14px;
+}
+.dca-position dd {
+  margin: 4px 0 0;
+  letter-spacing: -0.03em;
+  font-weight: 500;
+  font-size: clamp(17px, 1.5cqw, 23px);
+}
+.dca-position small {
+  color: var(--coin);
+  font-size: 12px;
+  letter-spacing: 0;
+}
+.dca-foot {
+  font-size: 12px;
+  color: var(--dash-dim);
+}
+.dca-foot a {
+  color: var(--dash-mid);
+  text-decoration: none;
+}
+.dca-foot a:hover {
+  color: var(--coin);
+}
+.dca-settings {
+  grid-column: 2;
+  grid-row: 1/3;
+  display: flex;
+  flex-direction: column;
+  padding-left: clamp(25px, 3.2cqw, 55px);
+  border-left: 1px solid var(--dash-rule);
+  gap: 12px;
+}
+.dca .dca-settings h2 {
+  font-size: 23px;
+}
+.dca-settings .dash-head .fm-key {
+  margin-right: -6px;
+}
+.dca-dial {
+  display: flex;
+  align-items: center;
+  gap: clamp(20px, 2.25cqw, 38px);
+  flex: 1;
+  min-width: 0;
+}
+.dca-dial .fm-rotary-knob {
+  width: clamp(106px, min(10cqw, 15vh), 156px);
+  height: auto;
+  aspect-ratio: 1;
+}
+.dca-dial output {
+  display: block;
+  font-size: clamp(20px, 1.95cqw, 31px);
+  font-weight: 535;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+  line-height: 1.3;
+  margin: 4px 0;
+}
+.dca-fine {
+  display: flex;
+  gap: 4px;
+  margin-left: -6px;
+}
+.dca .dca-fine .fm-key.fm-button {
+  min-height: 30px;
+  width: 34px;
+  padding: 0;
+  color: var(--fm-text);
+}
+.dca-fine .fm-key + button:before {
+  content: '';
+  height: 12px;
+  border-left: 1px solid var(--dash-rule);
+  position: absolute;
+  left: -3px;
+}
+.dca-rule {
+  border-top: 1px solid var(--dash-rule);
+  padding-top: 18px;
+}
+.dca-rule strong {
+  font-weight: 510;
+  display: flex;
+  gap: 10px;
+  justify-content: space-between;
+  font-size: 15px;
+}
+.dca-rule b {
+  color: var(--coin);
+  font-weight: 550;
+}
+.dca-rule span {
+  display: block;
+  color: var(--dash-dim);
+  margin-top: 8px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+@container dashboard (max-width:1000px) {
+  .dca-workspace {
+    display: flex;
+    flex-direction: column;
+  }
+  .dca-plot {
+    min-height: clamp(230px, 36cqw, 370px);
+  }
+  .dca-settings {
+    padding: 18px 0 0;
+    border-left: none;
+    border-top: 1px solid var(--dash-rule);
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .dca-settings .dash-head,
+  .dca-rule {
+    grid-column: 1/-1;
+  }
+  .dca-dial {
+    gap: 15px;
+  }
+  .dca-dial .fm-rotary-knob {
+    width: 12cqw;
+  }
+  .dca-dial output {
+    font-size: clamp(15px, 2.2cqw, 20px);
+  }
+  .dca-rule {
+    padding: 0;
+    border-top: 0;
+  }
+  .dca-rule strong {
+    justify-content: flex-start;
+  }
+  .dca-rule span {
+    margin-top: 3px;
+  }
+}
+@container dashboard (max-width:750px) {
+  .dca-totals {
+    gap: 2.4cqw;
+  }
+  .dca-coin {
+    width: 13cqw;
+  }
+  .dca-series {
+    font-size: 13px;
+    gap: 6px;
+  }
+  .dca-totals strong {
+    font-size: 4.65cqw;
+  }
+  .dca-cash {
+    margin: 0;
+  }
+  .dca-cash strong {
+    font-size: 3.8cqw;
+  }
+  .dca-result span {
+    font-size: 17px;
+  }
+  .dca-result b {
+    font-size: 13px;
+  }
+  .dca-dial {
+    flex-direction: column;
+    gap: 7px;
+    text-align: center;
+  }
+  .dca-dial .fm-rotary-knob {
+    width: min(124px, 25cqw);
+  }
+  .dca-dial output {
+    font-size: clamp(14px, 4.1cqw, 20px);
+  }
+  .dca-dial span {
+    font-size: clamp(12px, 3.5cqw, 14px);
+  }
+  .dca-fine {
+    justify-content: center;
+    margin: 0;
+  }
+  .dca .dca-settings h2 {
+    font-size: 19px;
+  }
+  .dca-position {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .dca-position dd {
+    margin-top: 2px;
+  }
+}
+@container dashboard (max-width:580px) {
+  .dca-totals {
+    grid-template-columns: auto 1fr auto;
+    gap: 15px;
+  }
+  .dca-coin {
+    width: min(17cqw, 76px);
+  }
+  .dca-value {
+    grid-column: 2/4;
+  }
+  .dca-totals strong {
+    font-size: 8.3cqw;
+    margin-top: 2px;
+  }
+  .dca-cash {
+    grid-column: 1/3;
+  }
+  .dca-cash strong {
+    font-size: clamp(19px, 5.7cqw, 26px);
+  }
+  .dca-result span {
+    font-size: 16px;
+  }
+  .dca-range {
+    margin-top: 6px;
+    font-size: 12px;
+  }
+  .dca .dash-tabs {
+    gap: 1px;
+    margin-inline: -6px;
+  }
+  .dca .dash-tabs .fm-key.fm-button {
+    padding-inline: 8px;
+  }
+  .dca-plot text {
+    font-size: 10px;
+  }
+  .dca-position dt,
+  .dca-rule span {
+    font-size: 12px;
+  }
+  .dca-position dd {
+    font-size: 16px;
+  }
+  .dca-position small {
+    font-size: 10px;
+  }
+  .dca-settings {
+    gap: 12px 5px;
+  }
+  .dca-foot {
+    font-size: 11px;
+  }
+}
+@container dashboard (max-width:325px) {
+  .dca-dial output {
+    font-size: 12px;
+  }
+  .dca-dial span {
+    font-size: 11px;
+  }
+  .dca-position small {
+    display: none;
+  }
+  .dca-dial .fm-rotary-knob {
+    width: 24cqw;
+  }
+}

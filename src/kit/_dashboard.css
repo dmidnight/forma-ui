@@ -1,0 +1,127 @@
+@import './surfaces.css';
+
+.fm-dashboard {
+  --dash-mid: color-mix(in srgb, var(--fm-text) 68%, var(--fm-panel));
+  --dash-dim: color-mix(in srgb, var(--fm-text) 56%, var(--fm-panel));
+  --dash-rule: #e3e9ff20;
+  --dash-green: #68edb6;
+  --dash-red: #ff8290;
+  --digits: var(--mono, ui-monospace, monospace);
+  font: 400 14px/1.48 var(--fm-font, system-ui, sans-serif);
+  font-variant-numeric: tabular-nums;
+  color: var(--fm-text);
+  color-scheme: dark;
+  container: dashboard / inline-size;
+  isolation: isolate;
+  background: var(--dash-bg, #0a0c12);
+  padding: clamp(24px, 4.5vh, 58px) var(--dash-gutter, 3%);
+}
+.fm-dashboard *,
+.fm-dashboard *::before,
+.fm-dashboard *::after {
+  box-sizing: border-box;
+}
+.fm-dashboard :where(h1, h2, h3, h4, p, figure, ul, ol) {
+  margin: 0;
+  padding: 0;
+}
+.fm-dashboard :where(button, input, textarea, select) {
+  font: inherit;
+  color: inherit;
+}
+.fm-dashboard :where(button) {
+  cursor: pointer;
+}
+.fm-dashboard :where(svg) {
+  flex: none;
+  display: block;
+}
+.fm-dashboard .fm-key.fm-button {
+  min-height: 38px;
+  border-radius: 10px;
+  font-weight: 510;
+  padding: 0 14px;
+  font-size: 14px;
+}
+.fm-dashboard .fm-key.fm-button:disabled {
+  cursor: default;
+  opacity: 0.53;
+}
+.fm-dashboard .fm-key.fm-button.fm-ghost {
+  color: var(--dash-mid);
+  min-height: 34px;
+  font-size: 13px;
+  padding-inline: 8px;
+  transition:
+    color 0.2s,
+    background 0.2s;
+}
+.fm-dashboard .fm-key.fm-ghost:enabled:hover {
+  color: var(--fm-text);
+  transform: none;
+}
+.fm-dashboard .dash-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.fm-dashboard .dash-head h2,
+.fm-dashboard .dash-head h3 {
+  font-size: 19px;
+  font-weight: 550;
+  letter-spacing: -0.035em;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.fm-dashboard .dash-eyebrow {
+  font: 11px/1.45 var(--digits);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--dash-mid);
+}
+.fm-dashboard .dash-led {
+  display: inline-block;
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 9px currentColor;
+}
+.fm-dashboard .dash-subtle {
+  font-size: 13px;
+  color: var(--dash-mid);
+}
+.fm-dashboard .dash-tabs {
+  display: flex;
+  gap: 6px;
+}
+.fm-dashboard .dash-tabs .fm-key.fm-button {
+  color: var(--dash-mid);
+  white-space: nowrap;
+  min-height: 34px;
+  padding: 0 10px;
+}
+.fm-dashboard .dash-tabs .fm-button.fm-key[aria-pressed='true'] {
+  color: var(--fm-accent);
+}
+.fm-dashboard .dash-tabs .fm-key[aria-pressed='true']:after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 8px;
+  right: 8px;
+  height: 2px;
+  background: currentColor;
+}
+/* Stage includes padding for tilt and shadows, so size its canvas relative to the dial's hit area. */
+.fm-dashboard .fm-rotary-knob > canvas {
+  width: 140% !important;
+  height: auto !important;
+}
+.fm-dashboard .fm-power-button > canvas {
+  width: 166% !important;
+  height: auto !important;
+}

@@ -1,0 +1,218 @@
+.fm-instruments.os .fm-orbit-face > .fm-card {
+  border-radius: calc(var(--orbit-r) - 3px);
+  position: relative;
+  box-shadow:
+    inset 0 0 0 1px #06070a,
+    inset 0 2px 2px #ffffff26,
+    inset 0 -1px 2px #000d;
+  border: 1px solid #ffffff22;
+  background:
+    radial-gradient(ellipse 95% 75% at var(--fm-glint) -15%, #ffffff13, transparent),
+    linear-gradient(
+      150deg,
+      color-mix(in srgb, var(--fm-panel), #404655 24%),
+      var(--fm-panel) 41%,
+      color-mix(in srgb, var(--fm-panel), #020307 58%)
+    );
+  min-height: 352px;
+  gap: 18px;
+  padding: 24px 25px;
+}
+.fm-instruments .fm-orbit-object .os-title h3 {
+  font-size: 20px;
+  font-weight: 570;
+  letter-spacing: -0.8px;
+}
+.fm-instruments .os-row strong {
+  font-size: 15px;
+}
+.fm-instruments .os-row small {
+  font-size: 13px;
+}
+.fm-instruments .os-row > span:first-child {
+  width: 48px;
+  height: 48px;
+}
+.fm-instruments .os-row > span:last-child {
+  font-size: 13px;
+}
+.fm-instruments .os-rows {
+  gap: 7px;
+}
+.fm-instruments .os-hours {
+  font-size: 36px;
+}
+.fm-instruments .fm-orbit-face .fm-card.os-deck {
+  padding: 22px 32px 28px;
+  gap: 0;
+  height: auto;
+  min-height: 318px;
+  background:
+    radial-gradient(
+      ellipse 110% 90% at var(--fm-glint) -22%,
+      color-mix(in srgb, var(--fm-accent) 20%, transparent),
+      transparent
+    ),
+    linear-gradient(
+      160deg,
+      color-mix(in srgb, var(--fm-panel) 96%, white),
+      color-mix(in srgb, var(--fm-panel), #09090e 20%) 43%,
+      color-mix(in srgb, var(--fm-panel), #0a0b10 70%)
+    );
+}
+.fm-instruments .os-track {
+  padding: 1px 0 22px;
+  margin: auto 0 0;
+  text-align: center;
+}
+.fm-instruments .os-track h2 {
+  font-size: 46px;
+  line-height: 1.13;
+  letter-spacing: -0.05em;
+}
+.fm-instruments .os-track p {
+  font-size: 17px;
+  margin-top: 6px;
+  color: #c8c7ce;
+}
+.fm-instruments .os-top > span {
+  font-size: 14px;
+  gap: 9px;
+}
+.fm-instruments .os-top button {
+  background: #1011145e;
+  border: 1px solid #ffffff2b;
+}
+.fm-instruments .os-seek {
+  font-size: 12px;
+  gap: 14px;
+}
+.fm-instruments .os-wave {
+  gap: 1.65px;
+  height: 49px;
+}
+.fm-instruments .os-wave i {
+  box-shadow: 0 0 6px #ffffff0d;
+}
+.fm-instruments .os-controls {
+  margin-top: 18px;
+  gap: 27px;
+}
+.fm-instruments .os-controls .os-play.fm-key {
+  width: 59px;
+  height: 59px;
+  box-shadow:
+    inset 0 2px 1px #fff9,
+    inset 0 -3px 4px #0002,
+    0 4px color-mix(in srgb, var(--fm-accent) 60%, black),
+    0 5px 0 #08080d,
+    0 8px 15px #000c,
+    0 0 30px color-mix(in srgb, var(--fm-accent) 26%, transparent);
+}
+.fm-instruments .os-controls .os-play.fm-key:active {
+  box-shadow:
+    inset 0 1px 4px #0004,
+    0 2px 4px #0009;
+}
+.fm-instruments.os .fm-orbit-face .os-mixer {
+  gap: 11px;
+  padding-bottom: 20px;
+  min-height: 365px;
+}
+.fm-instruments .os-mixer .fm-fader {
+  font-size: 14px;
+}
+.fm-instruments .os-preferences {
+  justify-content: space-between;
+}
+.fm-instruments .os-preferences .fm-nav-tab {
+  font-size: 14px;
+}
+.fm-instruments .os-preferences .os-profile strong {
+  font-size: 16px;
+}
+.fm-instruments .os-preferences .os-profile small {
+  font-size: 14px;
+}
+@media (max-width: 830px) {
+  .fm-instruments .fm-orbit-face .fm-card.os-deck {
+    min-height: 384px;
+    padding: 25px 29px 32px;
+  }
+  .fm-instruments .os-top > span {
+    font-size: 18px;
+  }
+  .fm-instruments .os-track h2 {
+    font-size: 51px;
+  }
+  .fm-instruments .os-track p {
+    font-size: 21px;
+  }
+  .fm-instruments .os-wave {
+    height: 59px;
+  }
+  .fm-instruments .os-seek {
+    font-size: 16px;
+  }
+  .fm-instruments .os-controls {
+    gap: 32px;
+  }
+  .fm-instruments .os-controls .os-play.fm-key {
+    width: 72px;
+    height: 72px;
+  }
+}
+.fm-instruments.os .fm-orbit-face > .fm-card.fm-assistant {
+  min-height: 0;
+  padding: 16px 20px 20px;
+  gap: 13px;
+  background:
+    radial-gradient(ellipse at 6% -4%, #aa96ff29, transparent 57%),
+    linear-gradient(
+      158deg,
+      color-mix(in srgb, var(--fm-panel), #424652 25%),
+      var(--fm-panel) 45%,
+      color-mix(in srgb, var(--fm-panel), #010209 55%)
+    );
+}
+.fm-instruments .fm-orbit-switch .fm-button[title='Assistant']:not([aria-pressed='true']) svg {
+  color: #cab5ff;
+  filter: drop-shadow(0 0 6px #9572fe99);
+}
+@media (max-width: 370px) {
+  .fm-instruments .fm-orbit-switch .fm-button.fm-key,
+  .fm-instruments .fm-orbit-switch .fm-button[aria-pressed='true'].fm-key {
+    width: clamp(26px, 9.2vw, 34px);
+  }
+}
+@media (max-width: 830px) {
+  .fm-instruments .fm-assistant.fm-card {
+    font-size: 18px;
+  }
+  .fm-instruments .fm-assistant-head strong {
+    font-size: 24px;
+  }
+  .fm-instruments .fm-assistant-head > span {
+    font-size: 14px;
+  }
+  .fm-instruments .fm-assistant-history .fm-d-feed {
+    height: 233px !important;
+  }
+  .fm-instruments .fm-assistant-hints .fm-key.fm-button {
+    font-size: 15px;
+    min-height: 41px;
+  }
+  .fm-instruments .fm-assistant-composer .fm-key.fm-button {
+    height: 44px;
+    width: 44px;
+  }
+  .fm-instruments .fm-assistant-composer input.fm-text-field.fm-well {
+    height: 44px;
+  }
+  .fm-instruments .os-suggestion-info strong {
+    font-size: 19px;
+  }
+  .fm-instruments .os-suggestion-info small {
+    font-size: 15px;
+  }
+}

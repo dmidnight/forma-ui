@@ -1,0 +1,620 @@
+.op-workspace {
+  --op-pad: clamp(21px, 2.8cqw, 48px);
+  display: grid;
+  grid-template-columns: minmax(264px, 0.84fr) minmax(0, 1.73fr) minmax(305px, 1.08fr);
+  min-height: clamp(570px, 100vh - 259px, 792px);
+}
+.op-station,
+.op-right {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: clamp(26px, 4vh, 56px);
+}
+.op-station {
+  border-right: 1px solid var(--dash-rule);
+  padding-right: var(--op-pad);
+}
+.op-availability {
+  display: flex;
+  gap: clamp(12px, 1.2cqw, 22px);
+  align-items: center;
+}
+.op-availability h2 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 21px;
+  letter-spacing: -0.04em;
+  font-weight: 550;
+}
+.op-availability h2[data-online='true'] {
+  color: var(--dash-green);
+}
+.op-availability h2[data-online='false'] i {
+  color: #a7adba;
+}
+.op-availability .fm-power-button {
+  width: clamp(75px, 6.9cqw, 110px);
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 100%;
+  transition: box-shadow 0.35s;
+}
+.op:not([data-phase='offline']) .fm-power-button {
+  box-shadow: 0 0 55px -13px #44eeaf5c;
+}
+.op .op-availability p {
+  margin-top: 4px;
+  text-wrap: balance;
+}
+.op-queue {
+  flex: 1;
+}
+.op-queue .dash-tabs {
+  margin: 0 0 7px -9px;
+}
+.op-queue .dash-tabs .fm-button.fm-key {
+  font-size: 15px;
+}
+.op-queue ul {
+  max-height: clamp(165px, 25vh, 300px);
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+  scrollbar-width: thin;
+}
+.op-queue li {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 15px 1px;
+}
+.op-queue li + li {
+  border-top: 1px solid var(--dash-rule);
+}
+.op-queue strong {
+  display: block;
+  font-weight: 530;
+  font-size: 15px;
+}
+.op-topic {
+  margin-left: auto;
+  font-size: 12px;
+  white-space: nowrap;
+  color: var(--dash-dim);
+}
+.op-queue li:first-child .fm-d-avatar {
+  --fm-accent: #9d9dff;
+}
+.op-queue li:nth-child(2) .fm-d-avatar {
+  --fm-accent: #6ce2c2;
+}
+.op-mixer {
+  border-top: 1px solid var(--dash-rule);
+  padding-top: 18px;
+}
+.op-mixer .dash-head {
+  margin: 0 -7px 15px 0;
+}
+.op-dials {
+  display: grid;
+  overflow: clip;
+  overflow-clip-margin: 8px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 17px;
+  text-align: center;
+}
+.op-dials .fm-rotary-knob {
+  width: min(100%, 130px);
+  height: auto;
+  aspect-ratio: 1;
+}
+.op-dials span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: var(--dash-mid);
+  font-size: 13px;
+  margin: 7px 0 2px;
+}
+.op-dials output {
+  font: 500 17px/1.4 var(--digits);
+  color: var(--fm-text);
+}
+
+.op-line {
+  --signal: var(--fm-accent);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 10px var(--op-pad) 18px;
+  min-width: 0;
+}
+.op[data-phase='connected'] .op-line {
+  --signal: var(--dash-green);
+}
+.op:is([data-phase='declined'], [data-phase='ended']) .op-line {
+  --signal: var(--dash-dim);
+}
+.op-line-state {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--dash-dim);
+  font-size: 13px;
+}
+.op-line-state strong {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--signal);
+  font-weight: 510;
+}
+.op-line-state span {
+  border-left: 1px solid var(--dash-rule);
+  line-height: 1;
+  padding-left: 14px;
+}
+.op-person {
+  text-align: center;
+}
+.op-portrait {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 160px;
+  height: 160px;
+  margin: auto;
+  isolation: isolate;
+  color: var(--signal);
+  animation: op-appear 0.45s ease both;
+}
+.op-portrait:before,
+.op-portrait:after {
+  content: '';
+  pointer-events: none;
+  position: absolute;
+  border-radius: 50%;
+  z-index: -1;
+}
+.op-portrait:before {
+  inset: 12px;
+  border: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+  box-shadow:
+    0 0 60px 6px color-mix(in srgb, currentColor 10%, transparent),
+    inset 0 0 44px color-mix(in srgb, currentColor 14%, transparent);
+}
+.op-portrait:after {
+  inset: 0;
+  background: repeating-conic-gradient(currentColor 0deg 0.6deg, transparent 0.65deg 4deg);
+  mask: radial-gradient(closest-side, transparent 91%, #000 92% 98%, transparent 99%);
+  opacity: 0.33;
+}
+.op .op-portrait .fm-d-avatar {
+  --fm-accent: color-mix(in srgb, var(--signal) 80%, white);
+  box-shadow:
+    0 5px 14px #000b,
+    0 0 28px color-mix(in srgb, var(--signal) 30%, transparent);
+}
+.op:is([data-phase='connected'], [data-phase='incoming']) .op-portrait:after {
+  animation: op-spin 26s linear infinite;
+}
+@keyframes op-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.op-person h2 {
+  font-size: clamp(32px, 3.15cqw, 52px);
+  letter-spacing: -0.05em;
+  line-height: 1.22;
+  font-weight: 540;
+  margin: 15px 0 6px;
+}
+.op-person p {
+  font-size: 16px;
+  color: #c2c6d0;
+}
+.op-person .op-number {
+  font: 14px/1.55 var(--digits);
+  color: var(--dash-dim);
+  margin-top: 7px;
+}
+.op-signal {
+  color: var(--signal);
+  width: 100%;
+  isolation: isolate;
+  text-align: center;
+  position: relative;
+  font: 14px/1.35 var(--digits);
+}
+.op-signal:before {
+  content: '';
+  position: absolute;
+  inset: -30px 0 0;
+  background:
+    radial-gradient(ellipse, color-mix(in srgb, currentColor 14%, transparent), transparent 70%),
+    linear-gradient(#a4aacb13 1px, transparent 1px), linear-gradient(90deg, #a4aacb13 1px, transparent 1px);
+  background-size:
+    auto,
+    22px 22px,
+    22px 22px;
+  mask: radial-gradient(ellipse, #000 20%, transparent 73%);
+  pointer-events: none;
+  z-index: -1;
+}
+.op-signal time {
+  font-size: 19px;
+  color: var(--fm-text);
+  display: block;
+  margin-top: 14px;
+}
+.op-signal span {
+  display: block;
+  font: 12px/1.5 var(--digits);
+  color: var(--dash-dim);
+  margin-top: 3px;
+}
+.op-wave {
+  display: flex;
+  align-items: center;
+  height: clamp(76px, 11vh, 130px);
+  gap: clamp(1px, 0.19cqw, 4px);
+  filter: drop-shadow(0 0 6px color-mix(in srgb, currentColor 55%, transparent));
+  transition: transform 0.4s;
+}
+.op-wave i {
+  background: currentColor;
+  border-radius: 5px;
+  flex: 1;
+  min-width: 1px;
+}
+.op:is([data-phase='connected'], [data-phase='incoming']) .op-wave i {
+  animation: op-speak 0.65s ease-in-out infinite alternate;
+}
+.op[data-phase='incoming'] .op-line-state .dash-led {
+  animation: op-speak 0.7s ease-in-out infinite alternate;
+}
+@keyframes op-speak {
+  0% {
+    transform: scaleY(0.22);
+    opacity: 0.45;
+  }
+  65% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleY(0.51);
+  }
+}
+.op-actions {
+  display: flex;
+  gap: 12px;
+}
+.op-actions .fm-key {
+  flex: 1;
+  white-space: nowrap;
+}
+
+.op-line .op-actions {
+  align-items: center;
+  width: min(440px, 100%);
+  padding-bottom: 4px;
+}
+.op .op-line .op-actions .fm-key {
+  min-height: 46px;
+  font-size: 15px;
+}
+.op-line .op-actions .op-mute {
+  flex: none;
+  min-width: 86px;
+}
+.op .op-mute[aria-pressed='true'] {
+  color: var(--dash-red);
+}
+.op-actions .op-answer {
+  --fm-accent: var(--dash-green);
+}
+.op-actions .op-end {
+  --fm-accent: var(--dash-red);
+}
+.op-actions .op-end.fm-secondary {
+  color: var(--dash-red);
+}
+
+.op-right {
+  border-left: 1px solid var(--dash-rule);
+  padding-left: var(--op-pad);
+}
+.op-helper {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(22px, 3.5vh, 44px);
+}
+.op-helper .dash-head h2 {
+  margin-left: -4px;
+}
+.op-helper .dash-head .dash-subtle {
+  font-size: 12px;
+  color: var(--dash-dim);
+}
+.op-context p,
+.op-log p {
+  margin-top: 10px;
+  color: #f2f3fb;
+  font-size: 16px;
+  line-height: 1.55;
+}
+.op-log {
+  max-height: clamp(145px, 19vh, 230px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  padding-right: 5px;
+  outline-offset: 3px;
+}
+.op-lines > div + div {
+  margin-top: 14px;
+}
+.op-suggest {
+  border-left: 2px solid #a99afa;
+  padding-left: 18px;
+}
+.op-suggest h3 {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #c4b5ff;
+  font-size: 15px;
+  font-weight: 530;
+}
+.op-suggest p {
+  font-size: 15px;
+  margin-top: 7px;
+  line-height: 1.6;
+  color: #ddddf1;
+  animation: op-appear 0.28s ease both;
+}
+.op .op-suggest .fm-key.fm-button {
+  color: #c4b5ff;
+  margin: 9px 0 0 -8px;
+}
+@keyframes op-appear {
+  from {
+    opacity: 0.3;
+    transform: translateY(3px);
+  }
+}
+.op-notes {
+  margin-top: auto;
+  padding-top: 20px;
+  border-top: 1px solid var(--dash-rule);
+}
+.op-notes .dash-head {
+  margin-right: -7px;
+}
+.op-notes .dash-head .fm-button:enabled {
+  color: var(--fm-accent);
+}
+.op .op-notes .fm-writing {
+  margin-top: 10px;
+  display: block;
+  width: 100%;
+  padding: 8px 0;
+  line-height: 1.6;
+  background: none;
+  box-shadow: none;
+  min-height: clamp(94px, 15vh, 182px);
+  font-size: 15px;
+  border: 0;
+  border-radius: 0;
+  border-bottom: 1px solid var(--dash-rule);
+}
+.op .op-notes .fm-writing:focus {
+  border-color: var(--fm-accent);
+  outline: 0;
+}
+.op-dialog {
+  width: min(418px, 94vw);
+  padding: 0;
+  border: 0;
+  max-height: 94dvh;
+  margin: auto;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: var(--fm-panel);
+  color: var(--fm-text);
+  border-radius: calc(var(--fm-radius) + 4px);
+}
+.op-dialog::backdrop {
+  background: #04050aa8;
+  backdrop-filter: blur(8px);
+}
+.op-dialog .op-dials .fm-rotary-knob {
+  max-width: 124px;
+}
+.op-test {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(17px, 2cqw, 28px);
+  gap: 14px;
+}
+.op-check {
+  display: flex;
+  gap: 12px;
+  flex-direction: column;
+  border-top: 1px solid var(--dash-rule);
+  padding-top: 17px;
+}
+.op-check .op-actions .fm-key {
+  padding-inline: 10px;
+}
+.op-level {
+  height: 12px;
+  background: #101114;
+  box-shadow: inset 0 2px 3px #060608;
+  border-radius: 3px;
+  mask: repeating-linear-gradient(90deg, #000 0 5px, transparent 5px 7px);
+}
+.op-level div {
+  height: 100%;
+  background: var(--dash-green);
+  transition: width 0.09s;
+}
+
+@container dashboard (max-width:1120px) {
+  .op-workspace {
+    --op-pad: 22px;
+  }
+  .op .op-line .op-actions .fm-key {
+    padding-inline: 9px;
+    font-size: 14px;
+  }
+  .op-helper .dash-head h2 {
+    font-size: 18px;
+  }
+  .op-queue li {
+    gap: 8px;
+  }
+}
+@container dashboard (max-width:978px) {
+  .op-workspace {
+    grid-template-columns: minmax(254px, 0.73fr) minmax(0, 1.37fr);
+    gap: 32px 0;
+  }
+  .op-right {
+    display: grid;
+    border-left: 0;
+    padding: 25px 0 0;
+    border-top: 1px solid var(--dash-rule);
+    grid-column: 1/-1;
+    grid-template-columns: 1.4fr 1fr;
+  }
+  .op-notes {
+    margin-top: 0;
+    border-top: 0;
+    padding-top: 4px;
+  }
+  .op-line {
+    padding-right: 0;
+  }
+}
+@container dashboard (max-width:689px) {
+  .op-workspace {
+    display: flex;
+    flex-direction: column;
+    gap: 21px;
+  }
+  .op-station,
+  .op-right {
+    display: contents;
+  }
+  .op-availability {
+    padding-bottom: 19px;
+    border-bottom: 1px solid var(--dash-rule);
+    gap: 15px;
+  }
+  .op-availability .fm-power-button {
+    width: 70px;
+  }
+  .op-line {
+    order: 1;
+    gap: 15px;
+    padding: 0;
+  }
+  .op-line-state {
+    font-size: 12px;
+  }
+  .op-person p {
+    font-size: 14px;
+  }
+  .op-portrait {
+    width: 126px;
+    height: 126px;
+  }
+  .op-portrait:before {
+    inset: 8px;
+  }
+  .op .op-portrait .fm-d-avatar {
+    scale: 0.85;
+  }
+  .op-wave {
+    height: 63px;
+    gap: 1.5px;
+  }
+  .op-signal time {
+    margin-top: 10px;
+  }
+  .op .op-line .op-actions .fm-key {
+    font-size: 13px;
+    min-height: 41px;
+    padding-inline: 6px;
+  }
+  .op-line .op-actions {
+    gap: 9px;
+  }
+  .op-line .op-actions .op-mute {
+    min-width: 65px;
+  }
+  .op-helper {
+    order: 2;
+    gap: 20px;
+    padding-top: 20px;
+    border-top: 1px solid var(--dash-rule);
+  }
+  .op-mixer {
+    order: 3;
+  }
+  .op-notes {
+    order: 4;
+    border-top: 1px solid var(--dash-rule);
+    padding-top: 18px;
+  }
+  .op-queue {
+    order: 5;
+  }
+  .op-queue ul {
+    max-height: 240px;
+  }
+  .op .op-dials .fm-rotary-knob {
+    max-width: 120px;
+  }
+}
+@media (max-height: 760px) {
+  @container dashboard (max-width:689px) {
+    .op-portrait {
+      width: 106px;
+      height: 106px;
+    }
+    .op .op-portrait .fm-d-avatar {
+      scale: 0.72;
+    }
+    .op-person h2 {
+      font-size: 28px;
+      margin-top: 9px;
+    }
+    .op-wave {
+      height: 48px;
+    }
+  }
+}
+@container dashboard (max-width:355px) {
+  .op .op-line .op-actions .fm-key {
+    font-size: 12px;
+    gap: 4px;
+    padding-inline: 4px;
+  }
+  .op .op-wave {
+    gap: 1px;
+  }
+  .op .op-helper h2 {
+    font-size: 16px;
+  }
+  .op-check .op-actions .fm-key {
+    padding-inline: 7px;
+    font-size: 13px;
+  }
+}

@@ -1,0 +1,172 @@
+@import '@ui-sdk/core/layer.css';
+
+.fm-control,
+.fm-control .fm-option,
+.fm-control .fm-number {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  appearance: none;
+  overflow: visible;
+  vertical-align: middle;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.fm-control {
+  border-radius: 14px;
+  user-select: none;
+}
+
+button.fm-control,
+.fm-control .fm-option {
+  cursor: pointer;
+}
+
+.fm-control[data-disabled],
+.fm-control[data-pending] {
+  opacity: 0.55;
+}
+
+.fm-control[data-disabled],
+.fm-control[data-disabled] *,
+.fm-control .fm-option[data-disabled] {
+  cursor: not-allowed;
+}
+
+.fm-control[data-pending] {
+  cursor: progress;
+}
+
+.fm-control:focus-visible,
+.fm-control .fm-option:focus-visible,
+.fm-control .fm-number:focus-visible,
+.fm-control:has(.fm-slider-thumb :focus-visible) {
+  outline: 2px solid var(--fm-focus, #92c9ff);
+  outline-offset: 4px;
+}
+
+.fm-rotary-knob {
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+  cursor: ns-resize;
+}
+.fm-toggle-switch {
+  width: 166px;
+  height: 86px;
+  border-radius: 43px;
+}
+.fm-push-button {
+  width: 130px;
+  height: 130px;
+  border-radius: 26px;
+}
+.fm-linear-slider {
+  width: 260px;
+  height: 68px;
+  cursor: ew-resize;
+}
+.fm-progress-ring {
+  width: 150px;
+  height: 150px;
+}
+.fm-segmented-control {
+  width: 244px;
+  height: 76px;
+}
+.fm-stepper {
+  width: 224px;
+  height: 78px;
+}
+.fm-power-button {
+  width: 122px;
+  height: 122px;
+  border-radius: 50%;
+}
+.fm-signal-meter {
+  width: 242px;
+  height: 100px;
+}
+.fm-checkbox {
+  width: 100px;
+  height: 100px;
+}
+.fm-loader {
+  width: 124px;
+  height: 124px;
+}
+.fm-radio-group {
+  width: 222px;
+  height: 64px;
+  gap: 18px;
+}
+
+.fm-slider-zone,
+.fm-stepper-group {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fm-slider-zone {
+  touch-action: none;
+  border-radius: inherit;
+}
+.fm-slider-track {
+  position: relative;
+  width: 220px;
+  height: 100%;
+}
+.fm-slider-thumb {
+  width: 40px;
+  height: 100%;
+}
+.fm-rotary-knob .fm-slider-track {
+  width: 100%;
+  pointer-events: none;
+}
+.fm-rotary-knob .fm-slider-thumb {
+  width: 100%;
+  height: 1px;
+}
+
+.fm-segmented-control .fm-option {
+  width: 78px;
+  height: 72px;
+  border-radius: 12px;
+}
+.fm-radio-group .fm-option {
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+}
+.fm-stepper-group {
+  gap: 5px;
+}
+.fm-stepper .fm-option {
+  width: 68px;
+  height: 68px;
+  border-radius: 12px;
+}
+.fm-stepper .fm-number {
+  width: 78px;
+  height: 52px;
+  text-align: center;
+  font:
+    600 28px/1 ui-monospace,
+    monospace;
+  color: #f1f3f6;
+  border-radius: 6px;
+  user-select: text;
+}

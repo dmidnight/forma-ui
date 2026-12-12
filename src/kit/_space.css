@@ -1,0 +1,29 @@
+@import './surfaces.css';
+.fm-space {
+  isolation: isolate;
+  position: relative;
+  min-height: 100dvh;
+  color: var(--fm-text);
+  background: #04060a;
+  color-scheme: dark;
+}
+.fm-cosmos {
+  position: fixed;
+  inset: 0;
+  display: block;
+  pointer-events: none;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+}
+.fm-space:before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(#07090d61, transparent 25%, transparent 70%, #02040766);
+}
+.fm-space[data-away='true']:before {
+  background: #07090dd4;
+}

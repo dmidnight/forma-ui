@@ -1,0 +1,123 @@
+@import '@ui-sdk/core/layer.css';
+
+:where(:root) {
+  --fm-accent: #ff672a;
+  --fm-depth: 0.84;
+  --fm-radius: 12px;
+  --fm-text: #f5f5f7;
+  --fm-muted: #acb0bb;
+  --fm-panel: #23252b;
+  --fm-edge: #484950;
+  --fm-well: #101115;
+}
+.fm-panel,
+.fm-key,
+.fm-well {
+  box-sizing: border-box;
+  color: var(--fm-text);
+  border-radius: var(--fm-radius);
+  font-family: inherit;
+}
+.fm-panel {
+  border: 1px solid color-mix(in srgb, var(--fm-edge) 78%, black);
+  background: linear-gradient(
+    158deg,
+    color-mix(in srgb, var(--fm-panel) 95%, white),
+    var(--fm-panel) 30%,
+    color-mix(in srgb, var(--fm-panel) 72%, black)
+  );
+  box-shadow:
+    inset 0 1px #ffffff21,
+    inset 0 -1px #ffffff06,
+    0 1px 1px #08080a,
+    0 calc(5px * var(--fm-depth)) 0 color-mix(in srgb, var(--fm-panel) 60%, black),
+    0 calc(6px * var(--fm-depth)) 0 #030406,
+    0 calc(12px * var(--fm-depth)) 20px #0005;
+}
+.fm-well {
+  background: linear-gradient(170deg, #0003, transparent 46%), var(--fm-well);
+  box-shadow:
+    inset 0 calc(3px * var(--fm-depth)) 6px #0009,
+    0 1px #ffffff23;
+  border: 1px solid #08090c;
+}
+.fm-key {
+  position: relative;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.6em;
+  border: 1px solid color-mix(in srgb, var(--fm-edge) 88%, white);
+  border-radius: calc(var(--fm-radius) * 0.76);
+  background: linear-gradient(
+    175deg,
+    color-mix(in srgb, var(--fm-panel) 81%, white) 0%,
+    color-mix(in srgb, var(--fm-panel) 95%, white) 51%,
+    var(--fm-panel)
+  );
+  box-shadow:
+    inset 0 1px #ffffff26,
+    inset 0 -2px 3px #0002,
+    0 calc(var(--fm-depth) * 4px) 0 #101115,
+    0 calc(var(--fm-depth) * 5px) 0 #050608,
+    0 calc(var(--fm-depth) * 8px) 10px #0006;
+  padding: 0.74em 1.15em;
+  font-size: 13px;
+  line-height: 1.15;
+  font-weight: 550;
+  cursor: pointer;
+  transition:
+    filter 0.2s,
+    transform 0.16s,
+    box-shadow 0.16s;
+}
+.fm-key.fm-primary {
+  color: var(--fm-ink, #16100e);
+  background: linear-gradient(
+    165deg,
+    color-mix(in srgb, var(--fm-accent) 70%, white),
+    var(--fm-accent) 65%,
+    color-mix(in srgb, var(--fm-accent) 91%, black)
+  );
+  border-color: color-mix(in srgb, var(--fm-accent) 70%, white);
+  box-shadow:
+    inset 0 1px #ffffff42,
+    0 calc(var(--fm-depth) * 4px) 0 color-mix(in srgb, var(--fm-accent) 55%, black),
+    0 calc(var(--fm-depth) * 5px) 0 #080709,
+    0 calc(var(--fm-depth) * 9px) 14px #0006;
+}
+.fm-key:enabled:hover {
+  filter: brightness(1.12);
+  transform: translateY(calc(-1px * var(--fm-depth)));
+}
+.fm-key:enabled:active {
+  transform: translateY(calc(3px * var(--fm-depth)));
+  box-shadow:
+    inset 0 2px 5px #0004,
+    0 1px 0 #000b;
+}
+.fm-key:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.fm-key:focus-visible,
+.fm-well:focus-visible {
+  outline: 2px solid var(--fm-accent);
+  outline-offset: 4px;
+}
+[data-fm-motion='off'] *,
+[data-fm-motion='off'] ::before,
+[data-fm-motion='off'] ::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0s !important;
+  scroll-behavior: auto !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  :where([class*='fm-'], [class*='fm-'] *) {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}

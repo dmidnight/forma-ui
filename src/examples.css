@@ -68,18 +68,18 @@ body:has(.examples[data-wide='true']) {
 .examples[data-wide='true'][data-discovery='true'] .example-size:hover {
   background: #151519;
 }
-.gravity-examples {
+.gravity-example {
   font-size: 13px;
   color: var(--fm-muted);
   text-align: center;
   margin-top: 6px;
 }
-.gravity-examples a {
+.gravity-example a {
   color: var(--fm-accent);
   padding: 5px 2px;
   white-space: nowrap;
 }
-.gravity-examples a:hover {
+.gravity-example a:hover {
   text-decoration: underline;
 }
 .catalog-item[data-component='gravity'] .model,

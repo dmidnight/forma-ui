@@ -6,7 +6,6 @@ const kit = 'src/kit'
 const output = 'public/r'
 const homepage = Bun.env.FORMA_HOMEPAGE || pkg.homepage
 const blocks = new Map([
-  ['_away.tsx', 'forma-away'],
   ['_investing.tsx', 'forma-bitcoin'],
   ['_operator.tsx', 'forma-operator'],
   ['_pace.tsx', 'forma-pace'],

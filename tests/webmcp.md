@@ -45,12 +45,9 @@ playwright-cli --session=forma-native webmcp-call query --params '{"kind":"toggl
 playwright-cli --session=forma-native goto 'http://127.0.0.1:5173/#examples/pace'
 playwright-cli --session=forma-native webmcp-call act --params '{"steps":[{"ref":"Road","action":"press"}]}'
 playwright-cli --session=forma-native webmcp-call snapshot
-playwright-cli --session=forma-native webmcp-call act --params '{"steps":[{"ref":"Away","action":"press"}]}'
-playwright-cli --session=forma-native webmcp-call act --params '{"steps":[{"ref":"Culture","action":"press"}]}'
-playwright-cli --session=forma-native webmcp-call snapshot
 playwright-cli --session=forma-native close
 ```
 
-The snapshot in the open dialog should be empty and the action should return `ok: false`. After Escape, Power Button should still have `pressed: true`. In Pace, pressing Road brings Aero 03 to the foreground. In Away, pressing Culture brings Kyoto forward and the snapshot should include Save Kyoto or Unsave Kyoto, depending on your favorites.
+The snapshot in the open dialog should be empty and the action should return `ok: false`. After Escape, Power Button should still have `pressed: true`. In Pace, pressing Road brings Aero 03 to the foreground.
 
 The original smoke test used Chrome 158 and Playwright CLI 0.1.25. The browser exposes [WebMCP through document.modelContext](https://developer.chrome.com/docs/ai/webmcp/imperative-api). The local inspector also works in browsers without this API.

@@ -26,7 +26,7 @@ import {
   type Item,
   type Value,
 } from './catalog'
-import { Details, GravityExamples, Guide } from './panels'
+import { Details, GravityExample, Guide } from './panels'
 import './app.css'
 
 import { DropdownMenu } from './kit/dropdown-menu'
@@ -43,7 +43,7 @@ import './components.css'
 const defaults = Object.fromEntries(catalog.map((i) => [i.slug, i.initial]))
 const searchTerms: Record<string, string> = {
   orbit: ' 3d carousel spatial studio',
-  gravity: ' 3d spatial discovery preference triangle ranking product finder pace away shoes travel',
+  gravity: ' 3d spatial discovery preference triangle ranking product finder pace shoes',
   assistant: ' ai chat astra conversation generative ui studio',
 }
 const categoryOptions = categories.map((c) => ({ label: c === 'All' ? 'All categories' : c, value: c }))
@@ -211,7 +211,7 @@ function App() {
             </header>
             <div className="catalog-demo">{model}</div>
             {results.length === 1 && <p className="catalog-help">{item.help}</p>}
-            {item.slug === 'gravity' && <GravityExamples />}
+            {item.slug === 'gravity' && <GravityExample />}
           </>
         ) : (
           <>

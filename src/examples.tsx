@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import { Bitcoin, CodeXml, Compass, Footprints, Headset, Magnet, Maximize, Minimize, X } from 'lucide-react'
+import { Bitcoin, CodeXml, Footprints, Headset, Magnet, Maximize, Minimize, X } from 'lucide-react'
 import { Pace } from './kit/_pace'
-import { Away } from './kit/_away'
 import { OperatorDesk } from './kit/_operator'
 import { BitcoinDCA } from './kit/_investing'
 import { Button } from './kit/button'
@@ -18,15 +17,6 @@ const apps = {
     view: Pace,
     icon: Footprints,
     note: 'The storefront is a demo. Product images load from Forma UI on GitHub Pages. Change artRoot in _pace.tsx to host them yourself.',
-  },
-  away: {
-    title: 'Away',
-    slug: 'forma-away',
-    name: 'Away',
-    path: '_away',
-    view: Away,
-    icon: Compass,
-    note: 'This destination finder uses sample itineraries and stores favorites in this browser. It does not book trips.',
   },
   operator: {
     title: 'Operator CRM',
@@ -67,7 +57,7 @@ export function Examples({
 }) {
   const [full, setFull] = useState(false)
   const View = apps[page].view
-  const discovery = page === 'pace' || page === 'away'
+  const discovery = page === 'pace'
   useEffect(() => {
     if (!full) return
     const end = (e: KeyboardEvent) => {

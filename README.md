@@ -54,10 +54,9 @@ Open [Studio](https://dmidnight.github.io/forma-ui/) and drag left or right to o
 
 ## Explore the example apps
 
-Open [Examples](https://dmidnight.github.io/forma-ui/#examples) to try four editable apps. Select **Full screen** to explore a homepage, press Escape to return and select **App source** for the Bun install command, React entry point and source files.
+Open [Examples](https://dmidnight.github.io/forma-ui/#examples) to try three editable apps. Select **Full screen** to explore a homepage, press Escape to return and select **App source** for the Bun install command, React entry point and source files.
 
 - [Pace](https://dmidnight.github.io/forma-ui/#examples/pace) installs as `forma-pace` and exports `Pace`. Drag between Trail, Road and Everyday to find shoes. The installed demo loads product images from Forma UI on GitHub Pages. To host them yourself, copy [the images](https://github.com/dmidnight/forma-ui/tree/main/public/pace) to your public assets and update `artRoot` in `_pace.tsx`.
-- [Away](https://dmidnight.github.io/forma-ui/#examples/away) installs as `forma-away` and exports `Away`. Blend Beach, Culture and Adventure to explore destinations, read a three-day itinerary and save favorites in your browser. Trips are examples and no booking is made.
 - [Operator CRM](https://dmidnight.github.io/forma-ui/#examples/operator) installs as `forma-operator` and exports `OperatorDesk`. Press the power button, then **Answer**. **Hold** pauses the call timer and transcript. **Use reply** adds the suggested response to the transcript. After the call, add the follow-up to the notes and save them to see them under **Recent**. The queue cycles through three fictional customers. The call and AI prompts are scripted locally. Notes and history last until you leave the example.
 - **Test audio** works independently of call availability on HTTPS or localhost. Adjust mic gain or speaker volume by dragging a dial vertically or using the arrow keys. **Test speaker** plays two tones. **Test microphone** requests access to the default input and shows its level for up to 30 seconds. Closing the test or hiding the tab stops capture. Audio stays local and is never recorded. The WebMCP bridge requires a person to start either test.
 - [Bitcoin DCA](https://dmidnight.github.io/forma-ui/#examples/bitcoin) installs as `forma-bitcoin` and exports `BitcoinDCA`. Set a recurring dollar amount, an interval in days and an initial deposit. The first buy includes the deposit. Each period starts a fresh simulation. The cyan line tracks cumulative cash spent. The orange line marks the BTC held to each day's USD close. Hover, touch or use the arrow keys on the chart to inspect a day. **Export CSV** downloads the purchase count, holdings, cost and value for each day.
@@ -98,7 +97,7 @@ export function ShoeFinder() {
 
 Use a unique `id` and a descriptive `label` for each item. Weights are relative, ordered top, bottom left and bottom right. Gravity normalizes each triple and shows the selected item with up to four alternatives. The field wraps each result in a button, so keep interactive controls outside `renderItem`. For controlled state use `value` and `onValueChange` for the selected ID, or `weights` and `onWeightsChange` for the blend.
 
-For a custom layout, pass the same `useGravity({ items })` result to the `gravity` prop on `GravityPad` and `GravityField`. Both examples use this shared state to update the surrounding page. Read `gravity.active` when the collection is populated and call `gravity.select(id)`, `gravity.setWeights(weights)` or `gravity.reset()` to change it.
+For a custom layout, pass the same `useGravity({ items })` result to the `gravity` prop on `GravityPad` and `GravityField`. Pace uses this shared state to update the selected shoe and price. Read `gravity.active` when the collection is populated and call `gravity.select(id)`, `gravity.setWeights(weights)` or `gravity.reset()` to change it.
 
 ## Assistant
 
@@ -263,7 +262,7 @@ Open [the local gallery](http://127.0.0.1:5173/). Set `PORT` to change the port.
 
 - `src/kit/` contains the wrappers, CSS, scene renderers, model definitions and scoped agent adapter. Hardware uses projected canvas faces if WebGL2 is unavailable. Planet artwork also has a simplified fallback. Rendering starts on the client.
 - `src/catalog.tsx` and `src/demos/` connect the gallery to component props and install examples. The registry generator discovers each public component in `src/kit/` and follows its local imports.
-- `bun tests/consumer.mjs` needs network access. It installs Assistant, Gravity, Orbit, the showcase, the spatial kit and all four example apps independently in temporary projects, then installs all 86 registry entries and checks their files, imports, usage examples and browser bundle.
+- `bun tests/consumer.mjs` needs network access. It installs Assistant, Gravity, Orbit, the showcase, the spatial kit and all three example apps independently in temporary projects, then installs all 85 registry entries and checks their files, imports, usage examples and browser bundle.
 - `bun test` checks server rendering, example syntax, the registry, and bridge lifecycle. See [the native browser smoke test](tests/webmcp.md) for tool registration and actions.
 - `bun run build` runs strict type checking, writes the registry to `public/r/`, and bundles the static site into `dist/`.
 

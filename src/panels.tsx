@@ -55,10 +55,10 @@ export function Code({ text, title }: { text: string; title?: string }) {
   )
 }
 
-export function GravityExamples() {
+export function GravityExample() {
   return (
-    <div className="gravity-examples">
-      Try Gravity in <a href="#examples/pace">Pace shoes ↗</a> or <a href="#examples/away">Away trips ↗</a>
+    <div className="gravity-example">
+      Try Gravity in the <a href="#examples/pace">Pace shoe store ↗</a>
     </div>
   )
 }
@@ -181,7 +181,7 @@ export function Details({ item, value, code, onChange, close, ...settings }: Det
               {item.slug === 'carousel' && <a href="#components/preview/orbit">Try Orbit in 3D ↗</a>}
               {item.slug === 'assistant' && <a href="#studio/assistant">Chat in Studio ↗</a>}
             </p>
-            {item.slug === 'gravity' && <GravityExamples />}
+            {item.slug === 'gravity' && <GravityExample />}
           </>
         )}
         {tab === 'Usage' && (
@@ -198,7 +198,7 @@ export function Details({ item, value, code, onChange, close, ...settings }: Det
                   pass one <code>useGravity</code> result to both <code>GravityPad</code> and{' '}
                   <code>GravityField</code>.
                 </p>
-                <GravityExamples />
+                <GravityExample />
               </>
             )}
             {item.slug === 'assistant' && (
@@ -323,8 +323,8 @@ export function Guide() {
       <p>
         Use <a href="#components/preview/gravity">Gravity</a> to turn three preferences into an interactive
         homepage. Drag the point toward a corner to bring close matches forward, or select an item directly.
-        Try the <a href="#examples/pace">Pace shoe store</a> and <a href="#examples/away">Away trip finder</a>.
-        Each has its own install command under <strong>App source</strong>.
+        Try the <a href="#examples/pace">Pace shoe store</a> and open <strong>App source</strong> for its
+        install command.
       </p>
       <Code text={install('gravity')} />
       <p>

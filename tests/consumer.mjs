@@ -13,20 +13,19 @@ const space = '/r/forma-space.json'
 const orbit = '/r/orbit.json'
 const blocks = [
   { name: 'forma-pace', module: '_pace', component: 'Pace' },
-  { name: 'forma-away', module: '_away', component: 'Away' },
   { name: 'forma-operator', module: '_operator', component: 'OperatorDesk' },
   { name: 'forma-bitcoin', module: '_investing', component: 'BitcoinDCA' },
 ]
 if (
   components.length !== 79 ||
-  entries.size !== 86 ||
+  entries.size !== 85 ||
   !blocks.every(({ name }) => entries.has(`/r/${name}.json`)) ||
   !['/r/forma-agent.json', '/r/assistant.json', '/r/gravity.json', showcase, space, orbit].every((path) =>
     entries.has(path),
   )
 ) {
   throw new Error(
-    'Expected 79 components including Gravity, Assistant and Orbit plus six blocks and the agent bridge.',
+    'Expected 79 components including Gravity, Assistant and Orbit plus five blocks and the agent bridge.',
   )
 }
 

@@ -24,11 +24,11 @@ test('source previews and Bun install commands resolve under the GitHub Pages pr
   expect(all.split(site).length - 1).toBe(catalog.length)
 })
 
-test('the registry contains exactly the catalog, agent bridge and six installable blocks', () => {
+test('the registry contains exactly the catalog, agent bridge and five installable blocks', () => {
   const controls = items.filter((item) => item.type === 'registry:component')
   expect(controls.map((item) => item.name).sort()).toEqual(catalog.map((item) => item.slug).sort())
   expect(controls).toHaveLength(79)
-  expect(items).toHaveLength(86)
+  expect(items).toHaveLength(85)
   const space = items.find((item) => item.name === 'forma-space')
   expect(space.type).toBe('registry:block')
   const included = space.files.map((file) => file.path)
@@ -56,21 +56,19 @@ test('the registry contains exactly the catalog, agent bridge and six installabl
   }
 })
 
-test('Gravity installs alone and each discovery app ships its own copy with the same source', () => {
+test('Gravity installs alone and Pace includes the same Gravity source', () => {
   const gravity = items.find((item) => item.name === 'gravity')
   expect(gravity.type).toBe('registry:component')
   expect(gravity.files[0].target).toBe('@components/forma/gravity.tsx')
   expect(gravity.dependencies).toContain(`three@${pkg.dependencies.three}`)
   const targets = gravity.files.map((file) => file.target)
-  for (const app of ['pace', 'away']) {
-    const block = items.find((item) => item.name === 'forma-' + app)
-    expect(block.type).toBe('registry:block')
-    expect(block.files[0].target).toBe(`@components/forma/_${app}.tsx`)
-    if (app === 'pace') expect(block.files[0].content).toContain(new URL('pace/', index.homepage).href)
-    expect(targets).not.toContain(block.files[0].target)
-    const files = new Map(block.files.map((file) => [file.path, file.content]))
-    for (const { path, content } of gravity.files) expect(files.get(path)).toBe(content)
-  }
+  const pace = items.find((item) => item.name === 'forma-pace')
+  expect(pace.type).toBe('registry:block')
+  expect(pace.files[0].target).toBe('@components/forma/_pace.tsx')
+  expect(pace.files[0].content).toContain(new URL('pace/', index.homepage).href)
+  expect(targets).not.toContain(pace.files[0].target)
+  const files = new Map(pace.files.map((file) => [file.path, file.content]))
+  for (const { path, content } of gravity.files) expect(files.get(path)).toBe(content)
 })
 
 test('the operator and bitcoin blocks install their own entry points and the historical data is local', () => {

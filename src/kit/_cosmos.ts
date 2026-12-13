@@ -202,7 +202,9 @@ function gpu(canvas: HTMLCanvasElement, context: WebGL2RenderingContext) {
       last.away === away &&
       last.depth === depth &&
       Math.abs(last.x - x) + Math.abs(last.y - y) < 0.001 &&
-      Math.abs(time - last.time) < 1 / (software ? 12 : 35)
+      // Only the slow planetary drift and starlight change at rest. Camera
+      // motion and theme changes still render on the next scheduled frame.
+      Math.abs(time - last.time) < 1 / 10
     )
       return
     last = { ...frame }

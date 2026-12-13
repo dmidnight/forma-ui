@@ -34,7 +34,7 @@ export function Space({
   }, [accent, depth, motion, away])
   useEffect(() => {
     const node = canvas.current!
-    const cosmos = createCosmos(node)
+    let cosmos: ReturnType<typeof createCosmos> | undefined
     const media = matchMedia('(prefers-reduced-motion: reduce)')
     let id = 0,
       t = 0,
@@ -57,7 +57,9 @@ export function Space({
       last = now
       if (moving) t += dt * 0.001
       transition = ease(transition, Number(options.away), moving ? 1 - Math.exp(-dt / 190) : 1)
-      if (w && h)
+      if (w && h) {
+        // Let the controls paint before allocating the full-screen WebGL scene.
+        cosmos ??= createCosmos(node)
         cosmos.render({
           ...view.current,
           width: w,
@@ -67,6 +69,7 @@ export function Space({
           depth: options.depth,
           away: transition,
         })
+      }
       if (moving && (!options.away || transition !== 1)) request()
     }
     const resize = new ResizeObserver(([entry]) => {
@@ -83,7 +86,7 @@ export function Space({
       resize.disconnect()
       media.removeEventListener('change', request)
       document.removeEventListener('visibilitychange', request)
-      cosmos.dispose()
+      cosmos?.dispose()
     }
   }, [])
   return (

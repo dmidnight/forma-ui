@@ -83,6 +83,7 @@ export function Orbit({
     const camera = new PerspectiveCamera()
     const model = new Object3D()
     const inverseY = new Matrix4().makeScale(1, -1, 1)
+    const projection = new Matrix4()
     const matrix = new Matrix4()
     const heights = new Map<HTMLElement, number>()
     let id = 0,
@@ -102,7 +103,7 @@ export function Orbit({
       px = 0,
       py = 0,
       turn = 0,
-      arrive = 1,
+      arrive = 0,
       tilt = 0
     let drag: {
       pointer: number
@@ -170,7 +171,15 @@ export function Orbit({
       camera.updateProjectionMatrix()
       camera.updateMatrixWorld()
       const lens = h * 0.5 * camera.projectionMatrix.elements[5]
-      stage.style.perspective = lens + 'px'
+      // WebKit can paint nested layers without the parent's perspective while
+      // still hit-testing with it. Put the complete projection on each panel.
+      // Map camera space to CSS pixels, with Y down and w = -z / lens.
+      projection.set(
+        1, 0, 0, 0,
+        0, -1, 0, 0,
+        0, 0, 1, lens,
+        0, 0, -1 / lens, 0,
+      ).multiply(camera.matrixWorldInverse)
       const spin = (2 * Math.PI) / 5
       const unit = compact ? Math.min(1.15, (h - 186) / 380) : Math.min(w / 1350, h / 820, 1.52)
       const r = fullScreen ? (compact ? 0.775 : Math.min(0.54, (0.91 * h) / w)) * w : w * 0.5
@@ -238,16 +247,16 @@ export function Orbit({
         )
         model.scale.setScalar(scale / resolution)
         model.updateMatrix()
-        // Three uses +Y up. CSS uses +Y down and positions the eye one focal
-        // length in front of the stage. Keep the actual DOM at each world pose.
-        matrix.copy(inverseY).multiply(camera.matrixWorldInverse).multiply(model.matrix).multiply(inverseY)
-        matrix.elements[14] += lens
+        matrix.multiplyMatrices(projection, model.matrix).multiply(inverseY)
+        // Normalize the homogeneous coordinates at the center of the panel.
+        matrix.multiplyScalar(1 / matrix.elements[15])
         el.style.transform = 'translate(-50%, -50%) matrix3d(' + matrix.elements.join(',') + ')'
         el.style.zIndex = String(Math.round(2000 - 1000 * dist))
         el.style.opacity = String(alpha * (1 - arrive * 0.82))
-        el.style.setProperty('--fm-glint', String(50 - horizontal * 40 + px * 20) + '%')
-        el.style.setProperty('--fm-elevation', String(1 - side))
+        const glint = Math.round(50 - horizontal * 40 + px * 20) + '%'
+        if (el.style.getPropertyValue('--fm-glint') !== glint) el.style.setProperty('--fm-glint', glint)
       }
+      if (!host.hasAttribute('data-projected')) host.dataset.projected = ''
       if (
         animated &&
         (azimuth !== goal || turn !== 0 || px !== x || py !== y || arrive !== 0 || tilt !== (drag?.tilt || 0))
@@ -264,6 +273,13 @@ export function Orbit({
       }
       request()
     })
+    // Place the live controls before the first paint, even when the first
+    // ResizeObserver delivery is delayed. Hidden dialogs can still measure later.
+    w = host.clientWidth
+    h = host.clientHeight
+    setNarrow(fullScreen && w < 830)
+    panels.forEach((el) => heights.set(el, el.offsetHeight))
+    draw(performance.now())
     resize.observe(host)
     panels.forEach((el) => resize.observe(el))
     const events = new AbortController()
@@ -431,6 +447,13 @@ export function Orbit({
       style={{ height, '--fm-depth': clamp(depth, 0, 1) } as CSSProperties}
     >
       <div aria-hidden="true" className="fm-orbit-floor">
+        <svg viewBox="0 0 1000 1000" fill="none">
+          <circle cx="500" cy="500" r="507" stroke="#fff5" strokeWidth="4" strokeDasharray="0.65 8.2" />
+          <circle
+            cx="500" cy="500" r="480" stroke="var(--fm-accent)" strokeWidth="1.35"
+            opacity="0.65" pathLength="100" strokeDasharray="3 17" strokeDashoffset="-3.5"
+          />
+        </svg>
         <i />
         <i />
         <i />
@@ -454,12 +477,12 @@ export function Orbit({
               data-front={active}
             >
               <div className="fm-orbit-hull" aria-hidden="true">
-                {Array.from({ length: 8 }, (_, j) => (
+                {Array.from({ length: 4 }, (_, j) => (
                   <i
                     key={j}
                     style={{
                       transform:
-                        'translateZ(calc(' + (-3 * j - 3) + 'px * var(--orbit-density,1) * var(--fm-depth)))',
+                        'translateZ(calc(' + (-6 * j - 3) + 'px * var(--orbit-density,1) * var(--fm-depth)))',
                     }}
                   />
                 ))}

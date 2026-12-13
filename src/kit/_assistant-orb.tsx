@@ -75,7 +75,12 @@ export function AssistantOrb({ active = false, motion = true }: { active?: boole
         !panels.some(
           (panel) => panel.style.visibility === 'hidden' || panel.inert || panel.ariaHidden === 'true',
         )
-      const spin = shown && motion && !reduced.matches && !canvas.closest('[data-fm-motion="off"]')
+      const spin =
+        shown &&
+        motion &&
+        !reduced.matches &&
+        !panels.some((panel) => panel.dataset.front === 'false') &&
+        !canvas.closest('[data-fm-motion="off"]')
       if (visible === shown && animate === spin) return
       visible = shown
       animate = spin
@@ -93,7 +98,7 @@ export function AssistantOrb({ active = false, motion = true }: { active?: boole
       const attributeFilter = ['data-fm-motion']
       if (node.classList.contains('fm-orbit-object')) {
         panels.push(node)
-        attributeFilter.push('inert', 'style', 'aria-hidden')
+        attributeFilter.push('inert', 'style', 'aria-hidden', 'data-front')
       }
       changes.observe(node, { attributeFilter })
     }

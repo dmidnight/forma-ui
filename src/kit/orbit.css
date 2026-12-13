@@ -25,10 +25,20 @@
 .fm-orbit-view {
   position: absolute;
   inset: 0;
-  perspective-origin: 50% 50%;
   pointer-events: none;
 }
+/* Give server-rendered and unmeasured carousels a visible, usable front face. */
+.fm-orbit:not([data-projected]) > .fm-orbit-view > [data-front='true'] {
+  opacity: 1;
+  transform: translate(-50%, -50%);
+}
+.fm-orbit:not([data-projected]) > .fm-orbit-floor,
+.fm-orbit:not([data-projected]) > .fm-orbit-view > [data-front='false'],
+.fm-orbit:not([data-projected]) > .fm-orbit-view > .fm-orbit-object > .fm-orbit-hull {
+  visibility: hidden;
+}
 .fm-orbit-object {
+  --fm-glint: 50%;
   opacity: 0;
   position: absolute;
   top: 50%;
@@ -52,12 +62,10 @@
   background: linear-gradient(150deg, #8f92a1 0%, #414451 10%, #12141a 38%, #383941 70%, #101217 95%);
   border: 1px solid #fff1;
 }
-.fm-orbit-hull i:nth-child(2),
-.fm-orbit-hull i:nth-child(6) {
+.fm-orbit-hull i:nth-child(2) {
   background: linear-gradient(20deg, #c1c3ca65, #646876, #121315);
 }
-.fm-orbit-hull i:nth-child(4),
-.fm-orbit-hull i:nth-child(5) {
+.fm-orbit-hull i:nth-child(3) {
   background: #090a0d;
   border: 0;
 }
@@ -67,7 +75,7 @@
     0 10px 24px #000a,
     inset 0 -1px 1px #fff5;
 }
-.fm-orbit-object[data-front='true'] .fm-orbit-hull i:nth-child(4) {
+.fm-orbit-object[data-front='true'] .fm-orbit-hull i:nth-child(3) {
   background: linear-gradient(
     90deg,
     #16171a,
@@ -80,6 +88,8 @@
 }
 .fm-orbit-face {
   zoom: var(--orbit-density, 1);
+  /* Keep controls on a distinct hit plane in front of the decorative edges. */
+  transform: translateZ(1px);
   position: relative;
   border-radius: var(--orbit-r);
   transform-style: flat;
@@ -121,7 +131,6 @@
   pointer-events: none;
   border: 1px solid #bcc9ea40;
   border-radius: 50%;
-  transform-style: preserve-3d;
   background: radial-gradient(
     circle closest-side,
     transparent 83%,
@@ -130,7 +139,6 @@
   );
 }
 .fm-orbit-floor:before,
-.fm-orbit-floor:after,
 .fm-orbit-floor i {
   content: '';
   position: absolute;
@@ -142,32 +150,25 @@
   inset: -4%;
   border-color: #e4eaff24;
 }
-.fm-orbit-floor:after {
-  inset: -1.4%;
-  background: repeating-conic-gradient(#fff5 0deg 0.055deg, transparent 0.075deg 0.98deg);
-  mask-image: radial-gradient(
-    circle closest-side,
-    transparent 99.2%,
-    black 99.21%,
-    black 100%,
-    transparent 100%
-  );
-  border: none;
+.fm-orbit-floor svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
 }
 .fm-orbit-floor i {
   border: none;
   transform: rotateZ(calc(72deg * var(--i, 0)));
 }
-.fm-orbit-floor i:nth-child(2) {
+.fm-orbit-floor i:nth-of-type(2) {
   --i: 1;
 }
-.fm-orbit-floor i:nth-child(3) {
+.fm-orbit-floor i:nth-of-type(3) {
   --i: 2;
 }
-.fm-orbit-floor i:nth-child(4) {
+.fm-orbit-floor i:nth-of-type(4) {
   --i: 3;
 }
-.fm-orbit-floor i:nth-child(5) {
+.fm-orbit-floor i:nth-of-type(5) {
   --i: 4;
 }
 .fm-orbit-floor i:before {
@@ -185,15 +186,6 @@
     0 0 0 4px var(--fm-accent),
     0 0 21px 2px var(--fm-accent),
     0 0 51px 7px var(--fm-accent);
-}
-.fm-orbit-floor i:after {
-  content: '';
-  display: block;
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  border-bottom: 2px solid var(--fm-accent);
-  mask-image: linear-gradient(90deg, transparent 34%, black 50%, transparent 66%);
 }
 .fm-orbit-controls {
   position: absolute;
@@ -236,7 +228,6 @@
   border: 1px solid #ffffff33;
   border-radius: 22px;
   background: linear-gradient(168deg, #393d4899, #12141cba 65%, #26282ebd), #0a0c12a0;
-  backdrop-filter: blur(16px);
   box-shadow:
     0 4px 0 #0e1016,
     0 5px 0 #62656f70,

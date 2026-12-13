@@ -108,19 +108,10 @@
   box-shadow:
     inset 0 1px 1px #ffffff63,
     inset 0 -1px 1px #ffffff19;
-  background: radial-gradient(ellipse 65% 32% at var(--fm-glint) 0%, #ffffff14, transparent);
-}
-.fm-orbit-face:before {
-  position: absolute;
-  pointer-events: none;
-  content: '';
-  height: 2px;
-  border-radius: 3px;
-  width: 24%;
-  top: -0.5px;
-  left: var(--fm-glint);
-  transform: translateX(-50%);
-  background: linear-gradient(90deg, transparent, #fffe, transparent);
+  /* Paint both reflections inside the rounded face, even as the light moves past an edge. */
+  background:
+    radial-gradient(ellipse 12% 2px at var(--fm-glint) 0%, #fffe, transparent),
+    radial-gradient(ellipse 65% 32% at var(--fm-glint) 0%, #ffffff14, transparent);
 }
 .fm-orbit-floor {
   width: min(108vw, 182vh);

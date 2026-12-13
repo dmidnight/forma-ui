@@ -51,6 +51,16 @@ for (const engine of [webkit, chromium]) {
       }
       if (!compact) {
         assert(panels[0].m14 < 0 && panels[2].m14 > 0, 'Side panels must face inward')
+        // Sweep the light past the Assistant's right corner. A free-floating
+        // streak used to widen the face's scrollable area even at rest.
+        await page.mouse.move(1260, 180)
+        const face = stage.locator('[aria-label="Assistant"] > .fm-orbit-face')
+        await page.waitForFunction(
+          (el) => parseFloat(getComputedStyle(el).getPropertyValue('--fm-glint')) > 100,
+          await face.elementHandle(),
+        )
+        assert(await face.evaluate((el) => el.scrollWidth === el.clientWidth), 'Reflection must stay on the face')
+
         // The side panel must accept pointer input without taking over the carousel.
         const volume = page.getByRole('slider', { name: 'Volume', exact: true })
         const before = Number(await volume.inputValue())

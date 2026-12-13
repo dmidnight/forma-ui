@@ -24,11 +24,11 @@ test('source previews and Bun install commands resolve under the GitHub Pages pr
   expect(all.split(site).length - 1).toBe(catalog.length)
 })
 
-test('the registry contains exactly the catalog, agent bridge and four installable blocks', () => {
+test('the registry contains exactly the catalog, agent bridge and six installable blocks', () => {
   const controls = items.filter((item) => item.type === 'registry:component')
   expect(controls.map((item) => item.name).sort()).toEqual(catalog.map((item) => item.slug).sort())
-  expect(controls).toHaveLength(78)
-  expect(items).toHaveLength(83)
+  expect(controls).toHaveLength(79)
+  expect(items).toHaveLength(86)
   const space = items.find((item) => item.name === 'forma-space')
   expect(space.type).toBe('registry:block')
   const included = space.files.map((file) => file.path)
@@ -53,6 +53,23 @@ test('the registry contains exactly the catalog, agent bridge and four installab
   const files = showcase.files.map((file) => file.path)
   for (const file of ['_showcase.tsx', '_showcase.css', '_audio.ts', '_art.tsx', 'card.tsx', 'stage.tsx']) {
     expect(files).toContain(`src/kit/${file}`)
+  }
+})
+
+test('Gravity installs alone and each discovery app ships its own copy with the same source', () => {
+  const gravity = items.find((item) => item.name === 'gravity')
+  expect(gravity.type).toBe('registry:component')
+  expect(gravity.files[0].target).toBe('@components/forma/gravity.tsx')
+  expect(gravity.dependencies).toContain(`three@${pkg.dependencies.three}`)
+  const targets = gravity.files.map((file) => file.target)
+  for (const app of ['pace', 'away']) {
+    const block = items.find((item) => item.name === 'forma-' + app)
+    expect(block.type).toBe('registry:block')
+    expect(block.files[0].target).toBe(`@components/forma/_${app}.tsx`)
+    if (app === 'pace') expect(block.files[0].content).toContain(new URL('pace/', index.homepage).href)
+    expect(targets).not.toContain(block.files[0].target)
+    const files = new Map(block.files.map((file) => [file.path, file.content]))
+    for (const { path, content } of gravity.files) expect(files.get(path)).toBe(content)
   }
 })
 

@@ -12,7 +12,7 @@ const server = Bun.serve({
     }
     const asset = assets.get(path)
     if (asset) return new Response(asset, { headers: { 'Content-Type': asset.type } })
-    if (/^\/(forma\.svg|llms\.txt|r\/[\w-]+\.json)$/.test(path)) {
+    if (/^\/(forma\.svg|llms\.txt|r\/[\w-]+\.json|pace\/[a-z0-9-]+\.webp)$/.test(path)) {
       const file = Bun.file('public' + path)
       if (await file.exists()) return new Response(file)
     }

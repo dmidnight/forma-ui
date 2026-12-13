@@ -4,9 +4,12 @@ import pkg from '../package.json' with { type: 'json' }
 const schema = 'https://ui.shadcn.com/schema'
 const kit = 'src/kit'
 const output = 'public/r'
+const homepage = Bun.env.FORMA_HOMEPAGE || pkg.homepage
 const blocks = new Map([
+  ['_away.tsx', 'forma-away'],
   ['_investing.tsx', 'forma-bitcoin'],
   ['_operator.tsx', 'forma-operator'],
+  ['_pace.tsx', 'forma-pace'],
   ['_showcase.tsx', 'forma-showcase'],
   ['_space-kit.tsx', 'forma-space'],
 ])
@@ -77,9 +80,17 @@ function buildItem(entry, sources) {
 
 export async function readSources() {
   const paths = new Bun.Glob('**/*.{ts,tsx,css}').scanSync(kit)
-  return new Map(
+  const sources = new Map(
     await Promise.all(Array.from(paths, async (path) => [path, await Bun.file(`${kit}/${path}`).text()])),
   )
+  // shadcn installs source files. Installed copies load the product images
+  // from the registry host, while local previews can use unpublished images.
+  const pace = sources.get('_pace.tsx')
+  if (pace) {
+    const url = new URL('pace/', homepage).href
+    sources.set('_pace.tsx', pace.replace("const artRoot = './pace/'", 'const artRoot = ' + JSON.stringify(url)))
+  }
+  return sources
 }
 
 export function buildRegistry(sources) {
@@ -95,7 +106,7 @@ export function buildRegistry(sources) {
   const index = {
     $schema: `${schema}/registry.json`,
     name: 'forma',
-    homepage: Bun.env.FORMA_HOMEPAGE || pkg.homepage,
+    homepage,
     items: items.map(({ $schema, files, ...item }) => ({
       ...item,
       files: files.map(({ content, ...file }) => file),

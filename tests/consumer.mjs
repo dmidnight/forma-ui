@@ -12,17 +12,21 @@ const showcase = '/r/forma-showcase.json'
 const space = '/r/forma-space.json'
 const orbit = '/r/orbit.json'
 const blocks = [
+  { name: 'forma-pace', module: '_pace', component: 'Pace' },
+  { name: 'forma-away', module: '_away', component: 'Away' },
   { name: 'forma-operator', module: '_operator', component: 'OperatorDesk' },
   { name: 'forma-bitcoin', module: '_investing', component: 'BitcoinDCA' },
 ]
 if (
-  components.length !== 78 ||
-  entries.size !== 83 ||
+  components.length !== 79 ||
+  entries.size !== 86 ||
   !blocks.every(({ name }) => entries.has(`/r/${name}.json`)) ||
-  !['/r/forma-agent.json', '/r/assistant.json', showcase, space, orbit].every((path) => entries.has(path))
+  !['/r/forma-agent.json', '/r/assistant.json', '/r/gravity.json', showcase, space, orbit].every((path) =>
+    entries.has(path),
+  )
 ) {
   throw new Error(
-    'Expected 78 components including Assistant and Orbit plus four blocks and the agent bridge.',
+    'Expected 79 components including Gravity, Assistant and Orbit plus six blocks and the agent bridge.',
   )
 }
 
@@ -188,25 +192,26 @@ async function testSpace() {
   await run('bun', 'src/space.tsx')
 }
 
-async function testAssistant() {
-  const { cwd, run } = await createConsumer('assistant', ['/r/assistant.json'])
-  const item = catalog.find((entry) => entry.slug === 'assistant')
+async function testCatalogSnippet(slug, markers) {
+  const { cwd, run } = await createConsumer(slug, [`/r/${slug}.json`])
+  const item = catalog.find((entry) => entry.slug === slug)
   const snippet = example(item, { accent: '#ff702f', motion: true }, item.initial)
-  await Bun.write(`${cwd}/src/chat.tsx`, snippet.replace('@/components/', '@/widgets/'))
+  await Bun.write(`${cwd}/src/demo.tsx`, snippet.replace('@/components/', '@/widgets/'))
   await Bun.write(
     `${cwd}/src/render.tsx`,
     `
     import { renderToString } from 'react-dom/server'
-    import { Example } from './chat'
+    import { Example } from './demo'
     const html = renderToString(<Example />)
-    if (!html.includes('role="log"') || !html.includes('Show tempo') || !html.includes('Send message'))
-      throw new Error('Missing standalone assistant')
-    console.log('Rendered standalone Assistant from the catalog example')
+    for (const marker of ${JSON.stringify(markers)}) {
+      if (!html.includes(marker)) throw new Error('Missing ' + marker + ' in standalone ${slug}')
+    }
+    console.log('Rendered standalone ${item.name} from the catalog example')
   `,
   )
   await run('bun', '--bun', 'tsc', '--noEmit')
   await run('bun', 'src/render.tsx')
-  await run('bun', 'build', 'src/chat.tsx', '--target', 'browser', '--outdir', 'dist')
+  await run('bun', 'build', 'src/demo.tsx', '--target', 'browser', '--outdir', 'dist')
 }
 
 async function testBlock({ name, module, component }) {
@@ -260,7 +265,8 @@ async function testRegistry() {
 try {
   await mkdir(`${root}/tmp`)
   await mkdir(`${root}/home`)
-  await testAssistant()
+  await testCatalogSnippet('assistant', ['role="log"', 'Show tempo', 'Send message'])
+  await testCatalogSnippet('gravity', ['fm-gravity', '<button'])
   await testOrbit()
   await testShowcase()
   await testSpace()

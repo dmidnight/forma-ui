@@ -3,13 +3,17 @@
   margin: 0 auto;
   padding: 5px 0 0;
 }
-.examples-bar .example-source {
-  margin-left: auto;
+.examples-links {
+  margin-right: auto;
 }
 .example-scene {
   animation: ex-in 0.55s cubic-bezier(0.18, 0.78, 0.29, 1) both;
   --dash-bg: transparent;
   --dash-gutter: 0px;
+}
+.examples[data-wide='false'][data-discovery='true'] > .example-scene {
+  --example-height: calc(100dvh - 184px);
+  margin: 18px auto 14px;
 }
 @keyframes ex-in {
   from {
@@ -24,6 +28,9 @@
 body:has(.examples[data-wide='true']) {
   overflow: hidden;
 }
+.forma-site:has(.examples[data-wide='true']) > .site-header {
+  visibility: hidden;
+}
 .examples[data-wide='true'] {
   position: fixed;
   z-index: 25;
@@ -32,9 +39,69 @@ body:has(.examples[data-wide='true']) {
   background: radial-gradient(ellipse at 50% 20%, #131621, #07080b);
   padding: 16px 3% 34px;
 }
-.examples[data-wide='true'] > * {
+.examples[data-wide='true'][data-discovery='false'] > * {
   max-width: 1580px;
   margin-inline: auto;
+}
+.examples[data-wide='true'][data-discovery='true'] {
+  --example-exit: 46px;
+  padding: 0;
+}
+.examples[data-wide='true'][data-discovery='true'] .examples-bar {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  min-height: 0;
+  border: 0;
+}
+.examples[data-wide='true'][data-discovery='true'] .examples-bar > :not(.example-size) {
+  display: none;
+}
+.examples[data-wide='true'][data-discovery='true'] .example-size {
+  border-radius: 50%;
+  width: 36px;
+  color: white;
+  background: #151519b3;
+  border: 1px solid #ffffff30;
+}
+.examples[data-wide='true'][data-discovery='true'] .example-size:hover {
+  background: #151519;
+}
+.gravity-examples {
+  font-size: 13px;
+  color: var(--fm-muted);
+  text-align: center;
+  margin-top: 6px;
+}
+.gravity-examples a {
+  color: var(--fm-accent);
+  padding: 5px 2px;
+  white-space: nowrap;
+}
+.gravity-examples a:hover {
+  text-decoration: underline;
+}
+.catalog-item[data-component='gravity'] .model,
+.card[data-component='gravity'] .model,
+.gravity-detail .preview .model {
+  width: 100%;
+  transform: none;
+}
+dialog.gravity-detail {
+  max-width: min(960px, 100% - 24px);
+}
+.gravity-detail .preview.large {
+  min-height: 0;
+  padding: 40px 10px 16px;
+}
+.gravity-detail .detail p {
+  margin-top: 14px;
+}
+@media (min-width: 791px) and (max-width: 935px) {
+  .examples-bar .fm-button.fm-key {
+    padding-inline: 8px;
+  }
 }
 @media (max-width: 790px) {
   .examples-page {
@@ -49,11 +116,6 @@ body:has(.examples[data-wide='true']) {
     padding: 0 7px;
     font-size: 13px;
   }
-}
-@media (max-width: 640px) {
-  .example-scene .fm-dashboard {
-    padding-block: 23px 36px;
-  }
   .examples-bar {
     flex-wrap: wrap;
     gap: 4px;
@@ -61,6 +123,8 @@ body:has(.examples[data-wide='true']) {
   .examples-bar h1 {
     border-right: 0;
     font-size: 21px;
+    margin-right: auto;
+    padding-right: 0;
   }
   .examples-links {
     order: 3;
@@ -68,13 +132,40 @@ body:has(.examples[data-wide='true']) {
     height: 42px;
   }
   .examples-links .fm-button.fm-key {
-    flex: 1;
+    flex: auto;
     white-space: nowrap;
     padding: 0;
   }
   .examples-links .fm-key:after {
     left: 0;
     right: 0;
+  }
+  .examples[data-wide='false'][data-discovery='true'] > .example-scene {
+    --example-height: calc(100dvh - 237px);
+    margin-top: 12px;
+  }
+}
+@media (max-width: 640px) {
+  .example-scene .fm-dashboard {
+    padding-block: 23px 36px;
+  }
+}
+@media (max-width: 450px), (min-width: 791px) and (max-width: 855px) {
+  .examples-links .fm-button svg {
+    display: none;
+  }
+}
+@media (max-width: 450px) {
+  .gravity-detail .detail {
+    padding: 14px;
+  }
+}
+@media (max-width: 374px) {
+  .examples-links .fm-button.fm-key {
+    font-size: 12px;
+  }
+  .examples-bar .example-source span {
+    display: none;
   }
 }
 @media (min-width: 791px) and (max-height: 830px) {
@@ -86,5 +177,9 @@ body:has(.examples[data-wide='true']) {
   }
   .examples-bar {
     min-height: 50px;
+  }
+  .examples[data-wide='false'][data-discovery='true'] > .example-scene {
+    --example-height: calc(100dvh - 150px);
+    margin-block: 12px 14px;
   }
 }

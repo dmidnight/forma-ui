@@ -1,0 +1,215 @@
+@import './surfaces.css';
+
+.fm-gravity {
+  width: 100%;
+  min-width: 0;
+  container: gravity / inline-size;
+  font-family: var(--fm-font, system-ui, sans-serif);
+}
+.fm-gravity-layout {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 33%) minmax(0, 1fr);
+  gap: 4px;
+}
+.fm-gravity-layout > strong {
+  grid-column: 2;
+  text-align: center;
+  font-size: clamp(14px, 3cqw, 20px);
+  letter-spacing: -0.03em;
+}
+.fm-gravity-pad,
+.fm-gravity-field {
+  position: relative;
+  color: var(--gravity-ink, inherit);
+  min-width: 0;
+  user-select: none;
+  -webkit-user-select: none;
+  isolation: isolate;
+}
+.fm-gravity-pad {
+  width: min(100%, 340px);
+  aspect-ratio: 1.2;
+  container: gravity-pad / inline-size;
+  margin-inline: auto;
+  font-weight: 580;
+}
+.fm-gravity-triangle {
+  position: absolute;
+  inset: 17% 16%;
+}
+.fm-gravity-plane,
+.fm-gravity-plane svg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  overflow: visible;
+}
+.fm-gravity-plane {
+  touch-action: none;
+  cursor: crosshair;
+}
+.fm-gravity-plane svg line {
+  stroke: var(--gravity-accent, var(--fm-accent));
+  opacity: 0.8;
+}
+.fm-gravity-plane i,
+.fm-gravity-puck {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  aspect-ratio: 1;
+  width: clamp(6px, 3cqw, 11px);
+  border-radius: 50%;
+  background: currentColor;
+}
+.fm-gravity-puck {
+  --puck: var(--gravity-accent, var(--fm-accent));
+  cursor: grab;
+  width: clamp(21px, 12cqw, 42px);
+  background:
+    radial-gradient(ellipse at 45% 8%, #ffffff94, transparent 38%),
+    linear-gradient(153deg, #ffffff24, transparent 50%, #0e071832), var(--puck);
+  box-shadow:
+    inset 0 1px 2px #fffd,
+    inset 0 -2px 3px #0002,
+    0 4px 7px #12080530,
+    0 0 24px color-mix(in srgb, var(--puck) 40%, transparent);
+}
+.fm-gravity-plane:active,
+.fm-gravity-plane:active .fm-gravity-puck {
+  cursor: grabbing;
+}
+.fm-gravity-plane:focus-visible {
+  outline: none;
+}
+.fm-gravity-plane:focus-visible .fm-gravity-puck {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+.fm-gravity-axis,
+.fm-gravity-item,
+.fm-gravity-nav button {
+  appearance: none;
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  padding: 0;
+  margin: 0;
+  touch-action: manipulation;
+}
+.fm-gravity-axis {
+  position: absolute;
+  padding: 3px;
+  font-size: clamp(11px, 5.2cqw, 19px);
+  letter-spacing: -0.028em;
+  line-height: 1.2;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+.fm-gravity-axis[data-axis='0'] {
+  left: 50%;
+  bottom: 105%;
+}
+.fm-gravity-axis[data-axis='1'] {
+  left: 0;
+  top: 105%;
+}
+.fm-gravity-axis[data-axis='2'] {
+  left: 100%;
+  top: 105%;
+}
+.fm-gravity-axis:hover,
+.fm-gravity-axis[aria-pressed='true'] {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.fm-gravity-field {
+  width: 100%;
+  aspect-ratio: 1.45;
+}
+.fm-gravity-item {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 55%;
+  height: 60%;
+  display: grid;
+  place-items: center;
+  transform: translate(-50%, -50%);
+  transition: none;
+  outline-offset: 1px;
+  border-radius: 12%;
+  -webkit-tap-highlight-color: transparent;
+}
+.fm-gravity-item[aria-pressed='true'] {
+  cursor: grab;
+  touch-action: none;
+}
+.fm-gravity-item[aria-pressed='true']:active {
+  cursor: grabbing;
+}
+.fm-gravity-item > * {
+  pointer-events: none;
+}
+.fm-gravity-item:not([style])[aria-pressed='false'] {
+  visibility: hidden;
+}
+.fm-gravity-trails {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  color: var(--gravity-line, currentColor);
+  opacity: 0.24;
+  fill: currentColor;
+  pointer-events: none;
+  overflow: visible;
+}
+.fm-gravity-trails ellipse {
+  fill: none;
+  stroke: currentColor;
+  vector-effect: non-scaling-stroke;
+}
+.fm-gravity-nav {
+  position: absolute;
+  display: flex;
+  gap: 0.7em;
+  justify-content: center;
+  align-items: center;
+  inset: auto 0 0;
+  font-size: 0.9em;
+  z-index: 1200;
+}
+.fm-gravity-nav button {
+  padding: 4px 8px;
+  font-size: 1.3em;
+}
+.fm-gravity-sr {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+@container gravity (max-width: 480px) {
+  .fm-gravity-layout {
+    grid-template-columns: 1fr;
+  }
+  .fm-gravity-layout > strong {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .fm-gravity-layout .fm-gravity-field {
+    grid-row: 1;
+    max-width: 330px;
+    margin: auto;
+    aspect-ratio: 1.9;
+  }
+  .fm-gravity-layout .fm-gravity-pad {
+    width: 160px;
+    margin-top: 5px;
+  }
+}

@@ -27,16 +27,17 @@ const extraHardware = `
 `
   .trim()
   .split(/\s+/)
-const extras = [...extraHardware, 'assistant', 'orbit']
+const extras = [...extraHardware, 'assistant', 'gravity', 'orbit']
 const hardware = [...extraHardware, 'checkbox', 'radio-group']
 const settings = { motion: false, accent: '#50b7ff' }
 
-test('the catalog covers every shadcn component, ten additional controls, Orbit and Assistant once', () => {
+test('the catalog covers every shadcn component, ten additional controls, Gravity, Orbit and Assistant once', () => {
   expect(shadcn).toHaveLength(66)
-  expect(extras).toHaveLength(12)
+  expect(extras).toHaveLength(13)
   const slugs = catalog.map((item) => item.slug)
   expect(slugs.sort()).toEqual([...shadcn, ...extras].sort())
-  expect(new Set(slugs).size).toBe(78)
+  expect(new Set(slugs).size).toBe(79)
+  expect(catalog.find((item) => item.slug === 'gravity')?.category).toBe('Layout')
   expect(catalog.find((item) => item.slug === 'assistant')?.category).toBe('Data')
   expect(
     catalog

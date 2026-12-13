@@ -32,9 +32,9 @@ playwright-cli --session=forma-native webmcp-call act --params '{"steps":[{"ref"
 playwright-cli --session=forma-native webmcp-call query --params '{"kind":"slider"}'
 ```
 
-At desktop width, expect three registered tools. The mixer should come forward and change to a purple theme with depth 72 and volume 38. After sending the prompt to Astra, wait for the reply. The proposed volume stays at 68 until the apply action changes it to 35 in Mixer. The component orbit should center Date Picker and expose Release date after the transition. Selecting an Orbit album moves only the nested carousel. The Studio collection has 97 SDK controls at rest. The gallery has 86 across 78 components, including composite controls and static displays. The segmented control offers Grid, List and Layers. The gallery action returns `ok: true`, the knob reads 42 and the switch is off. The final query should include the updated knob.
+At desktop width, expect three registered tools. The mixer should come forward and change to a purple theme with depth 72 and volume 38. After sending the prompt to Astra, wait for the reply. The proposed volume stays at 68 until the apply action changes it to 35 in Mixer. The component orbit should center Date Picker and expose Release date after the transition. Selecting an Orbit album moves only the nested carousel. The gallery includes composite controls and static displays across 79 components. The segmented control offers Grid, List and Layers. The gallery action returns `ok: true`, the knob reads 42 and the switch is off. The final query should include the updated knob.
 
-Check that an open preview prevents access to the gallery behind it, then close the session.
+Check that an open preview prevents access to the gallery behind it.
 
 ```sh
 playwright-cli --session=forma-native run-code 'async page => { await page.getByRole("button", {name: "Expand Power Button"}).click() }'
@@ -42,9 +42,15 @@ playwright-cli --session=forma-native webmcp-call snapshot
 playwright-cli --session=forma-native webmcp-call act --params '{"steps":[{"ref":"Power Button","action":"setPressed","args":[false]}]}'
 playwright-cli --session=forma-native press Escape
 playwright-cli --session=forma-native webmcp-call query --params '{"kind":"toggle"}'
+playwright-cli --session=forma-native goto 'http://127.0.0.1:5173/#examples/pace'
+playwright-cli --session=forma-native webmcp-call act --params '{"steps":[{"ref":"Road","action":"press"}]}'
+playwright-cli --session=forma-native webmcp-call snapshot
+playwright-cli --session=forma-native webmcp-call act --params '{"steps":[{"ref":"Away","action":"press"}]}'
+playwright-cli --session=forma-native webmcp-call act --params '{"steps":[{"ref":"Culture","action":"press"}]}'
+playwright-cli --session=forma-native webmcp-call snapshot
 playwright-cli --session=forma-native close
 ```
 
-The snapshot should be empty and the action should return `ok: false`. After Escape, Power Button should still have `pressed: true`.
+The snapshot in the open dialog should be empty and the action should return `ok: false`. After Escape, Power Button should still have `pressed: true`. In Pace, pressing Road brings Aero 03 to the foreground. In Away, pressing Culture brings Kyoto forward and the snapshot should include Save Kyoto or Unsave Kyoto, depending on your favorites.
 
-Verified with Chrome 158 and Playwright CLI 0.1.25. The browser exposes [WebMCP through document.modelContext](https://developer.chrome.com/docs/ai/webmcp/imperative-api). The local inspector also works in browsers without this API.
+The original smoke test used Chrome 158 and Playwright CLI 0.1.25. The browser exposes [WebMCP through document.modelContext](https://developer.chrome.com/docs/ai/webmcp/imperative-api). The local inspector also works in browsers without this API.

@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
-import { Bitcoin, CodeXml, Headset, Maximize, Minimize, X } from 'lucide-react'
+import { Bitcoin, CodeXml, Compass, Footprints, Headset, Magnet, Maximize, Minimize, X } from 'lucide-react'
+import { Pace } from './kit/_pace'
+import { Away } from './kit/_away'
 import { OperatorDesk } from './kit/_operator'
 import { BitcoinDCA } from './kit/_investing'
 import { Button } from './kit/button'
@@ -8,6 +10,24 @@ import { Code } from './panels'
 import './examples.css'
 
 const apps = {
+  pace: {
+    title: 'Pace',
+    slug: 'forma-pace',
+    name: 'Pace',
+    path: '_pace',
+    view: Pace,
+    icon: Footprints,
+    note: 'The storefront is a demo. Product images load from Forma UI on GitHub Pages. Change artRoot in _pace.tsx to host them yourself.',
+  },
+  away: {
+    title: 'Away',
+    slug: 'forma-away',
+    name: 'Away',
+    path: '_away',
+    view: Away,
+    icon: Compass,
+    note: 'This destination finder uses sample itineraries and stores favorites in this browser. It does not book trips.',
+  },
   operator: {
     title: 'Operator CRM',
     slug: 'forma-operator',
@@ -15,6 +35,7 @@ const apps = {
     path: '_operator',
     view: OperatorDesk,
     icon: Headset,
+    note: 'Calls and assistant replies are simulated. The browser audio test runs locally on HTTPS or localhost.',
   },
   bitcoin: {
     title: 'Bitcoin DCA',
@@ -23,9 +44,16 @@ const apps = {
     path: '_investing',
     view: BitcoinDCA,
     icon: Bitcoin,
+    note: 'This historical simulation includes daily BTC-USD closing prices. It does not place orders.',
   },
 }
 type Page = keyof typeof apps
+const pages = Object.keys(apps) as Page[]
+
+export function exampleId(hash: string) {
+  return hash === '#examples' ? 'pace' : pages.find((id) => hash === '#examples/' + id)
+}
+
 export function Examples({
   page,
   openSource,
@@ -39,20 +67,22 @@ export function Examples({
 }) {
   const [full, setFull] = useState(false)
   const View = apps[page].view
+  const discovery = page === 'pace' || page === 'away'
   useEffect(() => {
     if (!full) return
     const end = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && !document.querySelector('dialog[open]')) setFull(false)
+      if (e.key === 'Escape' && !e.defaultPrevented && !document.querySelector('dialog[open], :popover-open'))
+        setFull(false)
     }
     document.addEventListener('keydown', end)
     return () => document.removeEventListener('keydown', end)
   }, [full])
   return (
-    <div className="examples" data-wide={full}>
+    <div className="examples" data-wide={full} data-discovery={discovery}>
       <div className="page-bar examples-bar">
         <h1>Examples</h1>
         <div className="page-tabs examples-links" role="group" aria-label="Example apps">
-          {(Object.keys(apps) as Page[]).map((id) => {
+          {pages.map((id) => {
             const { title, icon: Icon } = apps[id]
             return (
               <Button
@@ -70,11 +100,32 @@ export function Examples({
             )
           })}
         </div>
-        <Button variant="ghost" className="example-source" label="App source" onClick={openSource}>
+        {discovery && (
+          <Button
+            variant="ghost"
+            className="example-gravity"
+            title="Explore the Gravity component"
+            label="Explore Gravity"
+            onClick={() => {
+              location.hash = 'components/preview/gravity'
+            }}
+          >
+            <Magnet size={16} />
+            <span>Gravity</span>
+          </Button>
+        )}
+        <Button
+          variant="ghost"
+          className="example-source"
+          label="App source"
+          title="App source"
+          onClick={openSource}
+        >
           <CodeXml size={16} />
           <span>App source</span>
         </Button>
         <Button
+          className="example-size"
           variant="ghost"
           label={full ? 'Exit full screen' : 'Full screen'}
           title={full ? 'Exit full screen' : 'Full screen'}
@@ -91,7 +142,7 @@ export function Examples({
 }
 
 export function ExampleCode({ page, close }: { page: Page; close: () => void }) {
-  const { slug, title, name, path } = apps[page]
+  const { slug, title, name, path, note } = apps[page]
   const modal = useRef<HTMLDialogElement>(null)
   const [source, setSource] = useState(false)
   const [file, setFile] = useState(0)
@@ -170,11 +221,7 @@ export function ExampleCode({ page, close }: { page: Page; close: () => void }) 
                 ' />\n}'
               }
             />
-            <p>
-              {page === 'operator'
-                ? 'Calls and assistant replies are simulated. The browser audio test runs locally on HTTPS or localhost.'
-                : 'This historical simulation includes daily BTC-USD closing prices. It does not place orders.'}
-            </p>
+            <p>{note}</p>
           </>
         )}
       </div>

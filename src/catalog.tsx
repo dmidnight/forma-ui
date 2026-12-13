@@ -141,7 +141,7 @@ const groups: Partial<Record<Category, string>> = {
   Data: 'assistant attachment avatar badge bubble chart code-block data-table item kbd marker message message-scroller table trace',
   Feedback: 'alert empty progress skeleton spinner',
   Layout:
-    'accordion aspect-ratio card carousel orbit collapsible direction resizable scroll-area separator typography',
+    'accordion aspect-ratio card carousel orbit gravity collapsible direction resizable scroll-area separator typography',
 }
 
 const entries = { ...forms, ...display, ...navigation, ...layout }
@@ -157,6 +157,7 @@ const featured = [
   'rotary-knob',
   'button',
   'orbit',
+  'gravity',
   'assistant',
   'card',
   'tabs',
@@ -185,7 +186,8 @@ export function Demo({ item, value, onChange, depth, ...settings }: DemoProps) {
       item.category === 'Overlays' ||
       ['date-picker', 'combobox', 'select', 'menubar', 'navigation-menu', 'dropdown-menu'].includes(item.slug)
     const body = <Example motion={settings.motion} depth={depth} />
-    if (item.slug === 'orbit' || item.slug === 'assistant') return <div className="demo-shell">{body}</div>
+    if (['orbit', 'gravity', 'assistant'].includes(item.slug))
+      return <div className="demo-shell">{body}</div>
     if ((overlay || ['card', 'aspect-ratio'].includes(item.slug)) && angle === 0)
       return <div className="demo-shell">{body}</div>
     return (

@@ -1,6 +1,6 @@
 # Forma UI
 
-> 78 editable React 19 components with Three.js hardware, dimensional DOM surfaces, Vercel UI SDK semantics and optional WebMCP tools.
+> 79 editable React 19 components with Three.js hardware, dimensional DOM surfaces, Vercel UI SDK semantics and optional WebMCP tools.
 
 ## Installation
 
@@ -10,7 +10,7 @@ Install editable source from the [Forma UI gallery](https://dmidnight.github.io/
 bunx --bun shadcn@latest add https://dmidnight.github.io/forma-ui/r/rotary-knob.json https://dmidnight.github.io/forma-ui/r/forma-agent.json
 ```
 
-- [shadcn registry](https://dmidnight.github.io/forma-ui/r/registry.json) lists all 83 items. Each item is available at `https://dmidnight.github.io/forma-ui/r/{name}.json`.
+- [shadcn registry](https://dmidnight.github.io/forma-ui/r/registry.json) lists all 86 items. Each item is available at `https://dmidnight.github.io/forma-ui/r/{name}.json`.
 - [Rotary Knob](https://dmidnight.github.io/forma-ui/r/rotary-knob.json) includes its wrapper, scene, renderer, styles and pinned dependencies.
 - [Agent adapter](https://dmidnight.github.io/forma-ui/r/forma-agent.json) exports createKitAgent(container). Mount one bridge per page and call dispose on unmount.
 - [Showcase](https://dmidnight.github.io/forma-ui/r/forma-showcase.json) installs both the dashboard and website. Import Showcase from the installed forma/_showcase module with page="dashboard" or page="website".
@@ -18,6 +18,9 @@ bunx --bun shadcn@latest add https://dmidnight.github.io/forma-ui/r/rotary-knob.
 - [Orbit](https://dmidnight.github.io/forma-ui/r/orbit.json) installs the standalone 3D carousel from Studio. Import Orbit from forma/orbit. It accepts items with unique labels and React content, optional icons, defaultValue or controlled value and onValueChange, height, depth, motion and fullScreen. In the catalog, set Focus Orbit album to Celestial or press Next Orbit album.
 - [Spatial kit](https://dmidnight.github.io/forma-ui/r/forma-space.json) installs the site’s own Three.js scene and layout system. Import Space, Orbit, Instruments and Wall from forma/_space-kit.
 - [Guide](https://dmidnight.github.io/forma-ui/#docs) contains React usage examples. Give interactive controls unique accessible labels. See each component's TypeScript source in the registry item for supported props.
+- [Gravity](https://dmidnight.github.io/forma-ui/r/gravity.json) ranks items against three preferences. Import Gravity from forma/gravity or share useGravity state between GravityPad and GravityField. Provide items with unique ids, labels and weights in top, lower left, lower right order. Render each item with renderItem.
+- [Pace](https://dmidnight.github.io/forma-ui/#examples/pace) uses the [Pace block](https://dmidnight.github.io/forma-ui/r/forma-pace.json). Press Trail, Road or Everyday. Read a fresh snapshot and press a shoe by its label. This is a demo store. The installed block loads images from GitHub Pages.
+- [Away](https://dmidnight.github.io/forma-ui/#examples/away) uses the [Away block](https://dmidnight.github.io/forma-ui/r/forma-away.json). Press Beach, Culture or Adventure. Read a fresh snapshot to find a destination by name. The sample itineraries and local favorites never create bookings.
 - [Operator CRM](https://dmidnight.github.io/forma-ui/#examples/operator) uses the [OperatorDesk block](https://dmidnight.github.io/forma-ui/r/forma-operator.json). Toggle Call availability, then read a fresh snapshot and press Answer. The caller, transcript and AI suggestions are scripted. Microphone and speaker tests use local devices and require a human.
 - [Bitcoin DCA](https://dmidnight.github.io/forma-ui/#examples/bitcoin) uses the [BitcoinDCA block](https://dmidnight.github.io/forma-ui/r/forma-bitcoin.json). Set Recurring buy, Buy interval and Initial deposit with setValue. The chart compares cash spent and the daily USD value of Bitcoin using historical Coinbase Exchange closes from 2023–2025. No orders are placed.
 

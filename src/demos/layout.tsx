@@ -4,6 +4,7 @@ import { Card } from '../kit/card'
 import { AspectRatio } from '../kit/aspect-ratio'
 import { Carousel } from '../kit/carousel'
 import { Orbit } from '../kit/orbit'
+import { Gravity } from '../kit/gravity'
 import { Chart } from '../kit/chart'
 import { Resizable } from '../kit/resizable'
 import { Direction } from '../kit/direction'
@@ -28,6 +29,56 @@ function DirectionDemo() {
   )
 }
 export const layout: Demos = {
+  gravity: {
+    render: ({ motion, depth }) => (
+      <Gravity
+        label="Gemstones"
+        axes={['Warm', 'Cool', 'Dark']}
+        motion={motion}
+        depth={depth}
+        defaultWeights={[60, 20, 20]}
+        items={[
+          { id: 'sun', label: 'Sunstone', weights: [92, 4, 4], color: '#ff6c26' },
+          { id: 'sea', label: 'Aquamarine', weights: [5, 94, 1], color: '#28cdd4' },
+          { id: 'rose', label: 'Rose quartz', weights: [48, 50, 2], color: '#fca4c0' },
+          { id: 'onyx', label: 'Onyx', weights: [5, 5, 90], color: '#626877' },
+          { id: 'amethyst', label: 'Amethyst', weights: [10, 45, 45], color: '#945ef8' },
+        ]}
+        renderItem={(item) => (
+          <span
+            style={{
+              display: 'block',
+              height: '95%',
+              maxWidth: '100%',
+              aspectRatio: 1,
+              borderRadius: '50%',
+              background:
+                'radial-gradient(ellipse 18% 9% at 34% 15%, #fffffff2, transparent), radial-gradient(ellipse 42% 22% at 50% 89%, #fff7, transparent), radial-gradient(circle at 37% 28%, #ffffff50, transparent 39%, #08001eab 73%, transparent 89%), ' +
+                item.color,
+              boxShadow:
+                'inset 0 1px 3px #fff9, inset 0 -3px 8px ' + item.color + ', 0 7px 24px ' + item.color + '42',
+            }}
+          />
+        )}
+      />
+    ),
+    help: 'Drag the point to blend three preferences, tap a corner or select a gem. Drag the nearest gem to tilt it.',
+    usage: `<Gravity
+      label="Gemstones"
+      axes={["Warm", "Cool", "Dark"]}
+      items={[
+        { id: "sun", label: "Sunstone", weights: [1, 0, 0], color: "#ff762a" },
+        { id: "sea", label: "Aquamarine", weights: [0, 1, 0], color: "#28cdd4" },
+        { id: "onyx", label: "Onyx", weights: [0, 0, 1], color: "#505668" },
+      ]}
+      renderItem={item => (
+        <span style={{
+          display: "block", height: "90%", aspectRatio: 1, borderRadius: "50%",
+          background: "radial-gradient(circle at 35% 22%, #fff, transparent 20%, #0009 85%), " + item.color
+        }} />
+      )}
+    />`,
+  },
   'aspect-ratio': {
     render: () => (
       <AspectRatio>

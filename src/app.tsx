@@ -26,7 +26,7 @@ import {
   type Item,
   type Value,
 } from './catalog'
-import { Details, Guide } from './panels'
+import { Details, GravityExamples, Guide } from './panels'
 import './app.css'
 
 import { DropdownMenu } from './kit/dropdown-menu'
@@ -37,10 +37,15 @@ import { Depth, Card } from './kit/card'
 import { AgentPanel } from './inspector'
 import { swatches, loadDesign, tokens, Studio, SpatialStudio, Export } from './studio'
 import './page-bar.css'
-import { Examples, ExampleCode } from './examples'
+import { Examples, ExampleCode, exampleId } from './examples'
 import './shell.css'
 import './components.css'
 const defaults = Object.fromEntries(catalog.map((i) => [i.slug, i.initial]))
+const searchTerms: Record<string, string> = {
+  orbit: ' 3d carousel spatial studio',
+  gravity: ' 3d spatial discovery preference triangle ranking product finder pace away shoes travel',
+  assistant: ' ai chat astra conversation generative ui studio',
+}
 const categoryOptions = categories.map((c) => ({ label: c === 'All' ? 'All categories' : c, value: c }))
 function linkedPreview() {
   const item = catalog.find((entry) => location.hash === '#components/preview/' + entry.slug)
@@ -48,8 +53,8 @@ function linkedPreview() {
 }
 function page() {
   const { hash } = location
-  if (hash === '#examples/bitcoin') return 'bitcoin'
-  if (hash === '#examples' || hash === '#examples/operator') return 'operator'
+  const example = exampleId(hash)
+  if (example) return { example }
   if (hash === '#components/orbit') return 'orbit'
   if (hash === '#docs') return 'docs'
   if (hash === '#webmcp') return 'webmcp'
@@ -90,24 +95,13 @@ function App() {
   const results = catalog.filter(
     (item) =>
       matchesCategory(item, filter) &&
-      (
-        item.name +
-        ' ' +
-        item.category +
-        ' ' +
-        item.slug +
-        (item.slug === 'orbit'
-          ? ' 3d carousel spatial studio'
-          : item.slug === 'assistant'
-            ? ' ai chat astra conversation generative ui studio'
-            : '')
-      )
+      (item.name + ' ' + item.category + ' ' + item.slug + (searchTerms[item.slug] ?? ''))
         .toLowerCase()
         .includes(query.trim().toLowerCase()),
   )
   const library = route === 'components'
   const spatial = route === 'space' || route === 'orbit'
-  const example = route === 'operator' || route === 'bitcoin' ? route : null
+  const example = typeof route === 'object' ? route.example : null
   const update = (item: Item, value: Value) => {
     setValues((old) => ({ ...old, [item.slug]: value }))
     if (item.slug === 'push-button' && value) {
@@ -217,6 +211,7 @@ function App() {
             </header>
             <div className="catalog-demo">{model}</div>
             {results.length === 1 && <p className="catalog-help">{item.help}</p>}
+            {item.slug === 'gravity' && <GravityExamples />}
           </>
         ) : (
           <>

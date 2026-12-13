@@ -55,6 +55,14 @@ export function Code({ text, title }: { text: string; title?: string }) {
   )
 }
 
+export function GravityExamples() {
+  return (
+    <div className="gravity-examples">
+      Try Gravity in <a href="#examples/pace">Pace shoes ↗</a> or <a href="#examples/away">Away trips ↗</a>
+    </div>
+  )
+}
+
 type DetailProps = Settings & {
   item: Item
   value: Value
@@ -93,7 +101,7 @@ export function Details({ item, value, code, onChange, close, ...settings }: Det
 
   return (
     <dialog
-      className={item.slug === 'orbit' && tab === 'Preview' ? 'detail-dialog orbit-detail' : 'detail-dialog'}
+      className={tab === 'Preview' ? 'detail-dialog ' + item.slug + '-detail' : 'detail-dialog'}
       ref={modal}
       aria-labelledby="detail-title"
       onCancel={(e) => {
@@ -140,7 +148,7 @@ export function Details({ item, value, code, onChange, close, ...settings }: Det
                 <RotateCcw size={16} />
               </button>
             </div>
-            {item.slug !== 'orbit' && item.slug !== 'assistant' && (
+            {!['orbit', 'gravity', 'assistant'].includes(item.slug) && (
               <div className="detail-options">
                 <label>
                   <Rotate3d size={16} />
@@ -173,6 +181,7 @@ export function Details({ item, value, code, onChange, close, ...settings }: Det
               {item.slug === 'carousel' && <a href="#components/preview/orbit">Try Orbit in 3D ↗</a>}
               {item.slug === 'assistant' && <a href="#studio/assistant">Chat in Studio ↗</a>}
             </p>
+            {item.slug === 'gravity' && <GravityExamples />}
           </>
         )}
         {tab === 'Usage' && (
@@ -180,6 +189,18 @@ export function Details({ item, value, code, onChange, close, ...settings }: Det
             <p>Run this in your React project with shadcn configured.</p>
             <Code text={install(item.slug)} />
             <Code title="Example.tsx" text={example(item, settings, value)} />
+            {item.slug === 'gravity' && (
+              <>
+                <p>
+                  Give each item a unique <code>id</code> and three weights in the order of the top,
+                  lower left and lower right labels. Use <code>onValueChange</code> for the selected ID
+                  and <code>onWeightsChange</code> for the current mix. To place the triangle separately,
+                  pass one <code>useGravity</code> result to both <code>GravityPad</code> and{' '}
+                  <code>GravityField</code>.
+                </p>
+                <GravityExamples />
+              </>
+            )}
             {item.slug === 'assistant' && (
               <p>
                 Connect a model by passing an async <code>respond(prompt, history, signal)</code> callback.
@@ -299,6 +320,13 @@ export function Guide() {
         the same rotation to your own content.
       </p>
       <h2>4. Build a spatial page</h2>
+      <p>
+        Use <a href="#components/preview/gravity">Gravity</a> to turn three preferences into an interactive
+        homepage. Drag the point toward a corner to bring close matches forward, or select an item directly.
+        Try the <a href="#examples/pace">Pace shoe store</a> and <a href="#examples/away">Away trip finder</a>.
+        Each has its own install command under <strong>App source</strong>.
+      </p>
+      <Code text={install('gravity')} />
       <p>
         <a href="#studio">Studio</a> and the <a href="#components/orbit">component orbit</a> use the same
         Three.js scene. Install <a href="#components/preview/orbit">Orbit</a> on its own to embed a 3D
